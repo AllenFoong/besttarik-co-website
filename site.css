@@ -845,8 +845,12 @@ button{font:inherit;color:inherit}
 .masked-heading__spot--shade{background:#000;opacity:.55}
 .masked-heading__outline{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke-linejoin:round}
 .masked-heading__source{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
-.sj-chips{list-style:none;margin:clamp(28px,5vw,60px) auto 0;padding:12px 0;display:grid;grid-template-columns:repeat(2,minmax(0,170px));justify-content:center;gap:14px 16px}
-.sj-chips li{min-width:0}
+.sj-track{margin:clamp(28px,5vw,60px) calc(-1*var(--gutter-r)) 0 calc(-1*var(--gutter-l));padding:16px 0;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+/* phones: the circles glide sideways on their own in an endless loop (no swiping); the 4 clones fill the loop */
+.sj-chips{list-style:none;margin:0;padding:0;display:flex;width:max-content;animation:sj-marquee 30s linear infinite}
+.sj-chips li{flex:none;width:clamp(150px,42vw,180px);margin-right:16px}
+@keyframes sj-marquee{to{transform:translateX(-50%)}}
 .sj-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;width:100%;aspect-ratio:1;position:relative;border-radius:50%;color:var(--peach);text-decoration:none;font:500 .95rem/1.2 var(--f-body);background:rgba(40,24,16,.12);transition:background-color .35s ease,transform .35s var(--ease-out)}
 .sj-chip .sj-ico{width:44px;height:44px;transition:transform .45s var(--ease-out)}
 .sj-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;transform:rotate(-90deg)}
@@ -857,19 +861,19 @@ button{font:inherit;color:inherit}
   background:radial-gradient(circle at 50% 4px,var(--sj-line) 0 3.5px,transparent 4px)}
 .sj-chips.is-live .sj-chip::after{opacity:1;animation:sj-orbit 9s linear infinite}
 .sj-chips.is-live li{animation:sj-bob 5.5s ease-in-out infinite}
-.sj-chips.is-live li:nth-child(2){animation-delay:-1.4s}.sj-chips.is-live li:nth-child(2) .sj-chip::after{animation-duration:11s;animation-direction:reverse}
-.sj-chips.is-live li:nth-child(3){animation-delay:-2.8s}.sj-chips.is-live li:nth-child(3) .sj-chip::after{animation-duration:10s}
-.sj-chips.is-live li:nth-child(4){animation-delay:-4.2s}.sj-chips.is-live li:nth-child(4) .sj-chip::after{animation-duration:12s;animation-direction:reverse}
+.sj-chips.is-live li:nth-child(4n+2){animation-delay:-1.4s}.sj-chips.is-live li:nth-child(4n+2) .sj-chip::after{animation-duration:11s;animation-direction:reverse}
+.sj-chips.is-live li:nth-child(4n+3){animation-delay:-2.8s}.sj-chips.is-live li:nth-child(4n+3) .sj-chip::after{animation-duration:10s}
+.sj-chips.is-live li:nth-child(4n+4){animation-delay:-4.2s}.sj-chips.is-live li:nth-child(4n) .sj-chip::after{animation-duration:12s;animation-direction:reverse}
 @keyframes sj-orbit{to{transform:rotate(360deg)}}
 @keyframes sj-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 /* hover / focus: ring fills, icon lifts */
 .sj-chip:focus-visible{outline:2px solid var(--peach);outline-offset:4px}
 @media (hover:hover) and (pointer:fine){.sj-chip:hover .sj-ico{transform:translateY(-4px) scale(1.08)}.sj-chip:hover .sj-ring circle{stroke-width:1.1}}
-@media (prefers-reduced-motion:reduce){.sj-chips.is-live li,.sj-chips.is-live .sj-chip::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.sj-chips,.sj-chips.is-live li,.sj-chips.is-live .sj-chip::after{animation:none}}
 .sj-chip:active{transform:scale(.97)}
 @media (hover:hover) and (pointer:fine){.sj-chip:hover{background:rgba(242,212,190,.16)}}
 .sj-cta{margin-top:clamp(36px,5vw,56px)}
-@media (min-width:900px){.sj-chips{grid-template-columns:repeat(4,200px);gap:20px}}
+@media (min-width:900px){.sj-track{margin-inline:0;overflow:visible;-webkit-mask-image:none;mask-image:none}.sj-chips{animation:none;margin:0 auto;gap:20px}.sj-chips li{width:200px;margin:0}.sj-clone{display:none}}
 /* story page */
 .spage{padding-top:calc(120px + env(safe-area-inset-top,0px))}
 .spage h1{font-size:clamp(3rem,12vw,7rem);margin-top:1.2rem}
