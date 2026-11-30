@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Oswald:wght@400;600&family=Manrope:wght@400;500;600;700&family=Inter:wght@800&family=Source+Serif+4:opsz,wght@8..60,400&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="preload" as="image" href="a/hero-poster.jpg">
-<link rel="stylesheet" href="site.css?v=202611301734">
+<link rel="stylesheet" href="site.css?v=202611301738">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="mark" viewBox="0 0 26 34">
@@ -140,11 +140,7 @@
     <h2 class="jr-title" id="jr-t">Up <em>close.</em></h2>
   </div>
   <div class="wrap jr-grid">
-    <div class="jr-stage" id="jrStage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Brand highlights, use the arrow keys to browse">
-      <div class="jr-back jr-back--a" aria-hidden="true"><img alt="" decoding="async"></div>
-      <div class="jr-back jr-back--b" aria-hidden="true"><img alt="" decoding="async"></div>
-      <figure class="jr-main" id="jrMain"><div class="jr-frame"><img id="jrImg" alt="" decoding="async"></div></figure>
-    </div>
+    <div class="jr-stage"><div class="jr-stack" id="jrStack"></div></div>
     <div class="jr-panel">
       <span class="jr-year" id="jrYear" aria-hidden="true"></span>
       <div class="jr-copy" id="jrCopy" aria-live="polite">
@@ -338,90 +334,49 @@
 })();
 </script>
 
+<script src="src/stack/stack.js?v=202611301738"></script>
 <script>
-/* ---------- Brand Highlights, editorial journal: layered main photo + text panel ---------- */
+/* ---------- Brand Highlights: Stack of real photos (drag / flick the top card, autoplay) + editorial text panel ---------- */
 (function(){
-  const items = window.BT_HIGHLIGHTS; if (!items) return;
+  const items = window.BT_HIGHLIGHTS; if (!items || !window.Stack) return;
   const $ = id => document.getElementById(id);
-  const stage = $('jrStage'), main = $('jrMain'), img = $('jrImg'), backs = stage.querySelectorAll('.jr-back img');
-  const year = $('jrYear'), copy = $('jrCopy'), cat = $('jrCat'), name = $('jrName'), meta = $('jrMeta'), desc = $('jrDesc');
-  const idx = $('jrIdx');
+  const year = $('jrYear'), cat = $('jrCat'), name = $('jrName'), meta = $('jrMeta'), desc = $('jrDesc'), idx = $('jrIdx');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, g = window.gsap;
-  const n = items.length; let cur = 0, busy = false;
-  $('jrTotal').textContent = String(n).padStart(2, '0');
-  const at = i => items[(i + n) % n];
-  const setImg = (el, it) => { el.src = it.image; el.style.objectPosition = it.position || '50% 50%'; };
-  function paintText(it){
+  $('jrTotal').textContent = String(items.length).padStart(2, '0');
+  function paintText(i){
+    const it = items[i];
     cat.textContent = it.category || it.subtitle;
     name.textContent = it.title;
     meta.innerHTML = '';
-    [it.date, it.place || (it.category ? it.subtitle : '')].filter(Boolean).forEach(t => { const s = document.createElement('span'); s.textContent = t; meta.appendChild(s); });
+    [it.date, it.place || (it.category ? it.subtitle : '')].filter(Boolean).forEach(t => { const sp = document.createElement('span'); sp.textContent = t; meta.appendChild(sp); });
     meta.hidden = !meta.childNodes.length;
     desc.textContent = it.desc;
     year.textContent = it.year || '';
-  }
-  function paint(i){
-    const it = at(i);
-    setImg(img, it); img.alt = it.alt || it.title;
-    setImg(backs[0], at(i + 1)); setImg(backs[1], at(i + 2));
-    paintText(it);
     idx.textContent = String(i + 1).padStart(2, '0');
-    [at(i + 3), at(i - 1)].forEach(x => { const p = new Image(); p.src = x.image; });
   }
-  function go(dir){
-    if (busy) return;
-    schedule();
-    const next = (cur + dir + n) % n;
-    if (reduce || !g){ cur = next; paint(cur); return; }
-    busy = true;
+  let tl = null;
+  function show(i){
+    if (reduce || !g){ paintText(i); return; }
+    if (tl) tl.kill();
     const parts = [cat, name, meta, desc];
-    const tl = g.timeline({ defaults:{ ease:'power3.inOut' }, onComplete:()=>{ busy = false; } });
-    tl.to(main, { xPercent: -14 * dir, opacity: 0, scale: .96, duration: .38 }, 0)
-      .to(parts, { y: -14, opacity: 0, duration: .26, stagger: .04 }, 0)
-      .to(year, { opacity: 0, duration: .25 }, 0)
-      .to(stage.querySelectorAll('.jr-back'), { opacity: .35, duration: .3 }, 0)
-      .add(() => { cur = next; paint(cur); })
-      .fromTo(main, { xPercent: 14 * dir, opacity: 0, scale: 1.04 }, { xPercent: 0, opacity: 1, scale: 1, duration: .62, ease: 'power3.out' })
-      .fromTo(img, { scale: 1.12 }, { scale: 1, duration: 1.1, ease: 'power2.out' }, '<')
-      .to(stage.querySelectorAll('.jr-back'), { opacity: 1, duration: .6, ease: 'power2.out', stagger: .08 }, '<.1')
-      .fromTo(parts, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .55, stagger: .07, ease: 'power3.out' }, '<.08')
+    tl = g.timeline()
+      .to(parts, { y: -12, opacity: 0, duration: .22, stagger: .03, ease: 'power2.in' }, 0)
+      .to(year, { opacity: 0, duration: .2 }, 0)
+      .add(() => paintText(i))
+      .fromTo(parts, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .55, stagger: .07, ease: 'power3.out' })
       .fromTo(year, { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: .8, ease: 'power3.out' }, '<');
   }
-  /* autoplay: next highlight every 5 s while the section is on screen; pauses on hover / focus and when the tab is hidden */
-  const AUTO = 5000; let timer = 0, inView = false, hold = false;
-  function schedule(){ clearTimeout(timer); if (inView && !hold && !document.hidden && !reduce) timer = setTimeout(() => go(1), AUTO); }
-  new IntersectionObserver(([e]) => { inView = e.isIntersecting; schedule(); }, { threshold: .35 }).observe(stage);
-  document.addEventListener('visibilitychange', schedule);
-  stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hold = true; schedule(); } });
-  stage.addEventListener('pointerleave', () => { hold = false; schedule(); });
-  stage.addEventListener('focusin', () => { hold = true; schedule(); });
-  stage.addEventListener('focusout', () => { hold = false; schedule(); });
-  stage.addEventListener('keydown', e => { if (e.key === 'ArrowRight'){ e.preventDefault(); go(1); } if (e.key === 'ArrowLeft'){ e.preventDefault(); go(-1); } });
-  /* drag / swipe on the photo */
-  let sx = 0, sy = 0, dx = 0, down = false, horiz = null;
-  stage.addEventListener('pointerdown', e => { down = true; sx = e.clientX; sy = e.clientY; dx = 0; horiz = null; });
-  stage.addEventListener('pointermove', e => {
-    if (!down || busy) return;
-    const mx = e.clientX - sx, my = e.clientY - sy;
-    if (horiz === null && (Math.abs(mx) > 6 || Math.abs(my) > 6)) { horiz = Math.abs(mx) > Math.abs(my); if (horiz) stage.setPointerCapture(e.pointerId); }
-    if (!horiz) return;
-    dx = mx; if (!reduce) main.style.transform = `translateX(${dx * .35}px) rotate(${dx * .01}deg)`;
+  paintText(0);
+  Stack($('jrStack'), {
+    cards: items.map(it => ({ src: it.image, alt: it.alt || it.title, position: it.position })),
+    layout: 'fan', visible: 4, spread: .5, depth: .5, radius: 8, shadow: true, tilt: 30, threshold: 90,
+    autoplay: true, autoplayDelay: 5000, pauseOnHover: true,
+    onChange: show, ariaLabel: 'Brand highlights photo stack. Drag the top photo away, or press the right arrow key, to see the next one.'
   });
-  const end = () => {
-    if (!down) return; down = false;
-    if (horiz && Math.abs(dx) > 50) { main.style.transform = ''; go(dx < 0 ? 1 : -1); }
-    else if (horiz && g && !reduce) g.fromTo(main, { x: dx * .35, rotation: dx * .01 }, { x: 0, rotation: 0, duration: .4, ease: 'power3.out', onStart: () => { main.style.transform = ''; } });
-    else main.style.transform = '';
-  };
-  stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
-  stage.addEventListener('dragstart', e => e.preventDefault());
-  paint(0);
-  /* first reveal on scroll */
   if (g && window.ScrollTrigger && !reduce) {
     g.timeline({ scrollTrigger: { trigger: '#highlights', start: 'top 70%' } })
       .from('.jr-title', { yPercent: 40, opacity: 0, duration: 1, ease: 'expo.out' })
-      .from(main, { y: 60, opacity: 0, rotation: -2, duration: 1.1, ease: 'expo.out' }, .1)
-      .from('.jr-back', { opacity: 0, duration: 1, stagger: .12, ease: 'power2.out' }, .35)
+      .from('.jr-stage', { y: 60, opacity: 0, duration: 1.1, ease: 'expo.out' }, .1)
       .from(['.jr-cat', '.jr-name', '.jr-meta', '.jr-desc', '.jr-count'], { y: 24, opacity: 0, duration: .8, stagger: .08, ease: 'power3.out' }, .3)
       .from('.jr-year', { x: 60, opacity: 0, duration: 1.2, ease: 'power3.out' }, .3);
   }
