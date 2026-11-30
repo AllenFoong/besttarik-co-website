@@ -972,3 +972,10 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 .stack-card-content img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
 .stack-card-shade{position:absolute;inset:0;background:#1e0f06;pointer-events:none}
 .jr-stack{position:absolute;inset:0}
+
+/* Delta-style line-art frame (original drawing: stall awning arch, cup with steam, the pull, tea branch, sun) */
+.jr-pattern{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.jr-pattern i{position:absolute;top:0;bottom:0;width:min(26vw,400px);background:url(a/pattern-side.svg) 0 0/100% auto repeat-y;opacity:.34;-webkit-mask-image:linear-gradient(90deg,#000 45%,transparent 92%);mask-image:linear-gradient(90deg,#000 45%,transparent 92%)}
+.jr-pattern i:first-child{left:0}
+.jr-pattern i:last-child{right:0;transform:scaleX(-1)}
+@media (max-width:899px){.jr-pattern i{width:52vw;opacity:.16;-webkit-mask-image:none;mask-image:none}}
