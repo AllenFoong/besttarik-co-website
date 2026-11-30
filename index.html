@@ -60,6 +60,7 @@
 </section>
 
 <section class="mf" id="manifesto" aria-labelledby="mf-t">
+  <div class="mf-wall" id="mfWall" aria-hidden="true"></div>
   <h2 class="mf-title" id="mf-t" aria-label="Pulled by hand, poured over silky taufufah">
     <span class="mf-l" aria-hidden="true">Pulled<small>by</small>hand,</span>
     <span class="mf-l" aria-hidden="true">poured<small>over</small></span>
@@ -172,6 +173,24 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <script src="src/masked-heading/masked-heading.js"></script>
+<script src="src/drift-wall/drift-wall.js"></script>
+<script>
+/* manifesto background: DriftWall of our own photos and film stills */
+(function(){
+  const wall = document.getElementById('mfWall');
+  if (!wall || !window.DriftWall) return;
+  const pics = ['photo-pour-1','ch-2','photo-booth-pelangi-day','ch-3','photo-made-by-hand','photo-award-1','ch-1','photo-booth-johor-jaya','photo-pour-2','ch-4','photo-booth-pelangi-night','photo-award-2','ch-5','photo-booth-night-trunk','photo-pour-1'];
+  DriftWall(wall, w => {
+    const phone = w < 700;
+    return {
+      items: pics.map(p => ({image:'a/' + p + '.webp'})),
+      columns: phone ? 4 : 6, tileWidth: phone ? 132 : 210, tileHeight: phone ? 172 : 270, gap: phone ? 12 : 18, radius: 12,
+      tilt: 16, turn: -14, depth: 120, speed: phone ? 26 : 34, variance: .45, parallax: .6, lift: 56,
+      fade: .55, dim: .5, overlayColor: '#382219', pointerTarget: document.getElementById('manifesto')
+    };
+  });
+})();
+</script>
 <script>
 /* Our Story teaser title: the pour film plays inside the letters (MaskedHeading port) */
 (function(){
