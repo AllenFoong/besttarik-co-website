@@ -7,9 +7,9 @@
 <meta name="description" content="Best Tarik &amp; Co, Johor Bahru. The art of tarik: pulled teh tarik over silky taufufah, crowned with cream.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Oswald:wght@400;600&family=Manrope:wght@400;500;600;700&family=Inter:wght@800&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Oswald:wght@400;600&family=Manrope:wght@400;500;600;700&family=Inter:wght@800&family=Source+Serif+4:opsz,wght@8..60,400&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="preload" as="image" href="a/hero-poster.jpg">
-<link rel="stylesheet" href="site.css?v=202611301719">
+<link rel="stylesheet" href="site.css?v=202611301722">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="mark" viewBox="0 0 26 34">
@@ -147,6 +147,35 @@
         <p class="high-desc" id="highDesc"></p>
       </div>
       <p class="high-hint">Drag, swipe or use the arrows</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3b. Brand Highlights, editorial journal version (proposal, sits under the original deck) -->
+<section class="jr" id="journal" aria-labelledby="jr-t">
+  <div class="wrap jr-head">
+    <div class="eyebrow">Brand Highlights</div>
+    <h2 class="jr-title" id="jr-t">Up <em>close.</em></h2>
+  </div>
+  <div class="wrap jr-grid">
+    <div class="jr-stage" id="jrStage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Brand highlights, use the arrow keys to browse">
+      <div class="jr-back jr-back--a" aria-hidden="true"><img alt="" decoding="async"></div>
+      <div class="jr-back jr-back--b" aria-hidden="true"><img alt="" decoding="async"></div>
+      <figure class="jr-main" id="jrMain"><div class="jr-frame"><img id="jrImg" alt="" decoding="async"></div></figure>
+    </div>
+    <div class="jr-panel">
+      <span class="jr-year" id="jrYear" aria-hidden="true"></span>
+      <div class="jr-copy" id="jrCopy" aria-live="polite">
+        <p class="jr-cat" id="jrCat"></p>
+        <h3 class="jr-name" id="jrName"></h3>
+        <p class="jr-meta" id="jrMeta"></p>
+        <p class="jr-desc" id="jrDesc"></p>
+      </div>
+      <div class="jr-ctrl">
+        <button class="jr-btn" id="jrPrev" type="button" aria-label="Previous highlight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <div class="jr-prog"><span class="jr-count"><b id="jrIdx">01</b> / <span id="jrTotal">10</span></span><span class="jr-bar"><i id="jrBar"></i></span></div>
+        <button class="jr-btn" id="jrNext" type="button" aria-label="Next highlight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
     </div>
   </div>
 </section>
@@ -521,14 +550,14 @@
 <script>
 /* ---------- Brand Highlights: depth deck + text panel ---------- */
 (function(){
-  const items = [
-    { image: 'a/photo-award-2.webp', alt: 'The founder holding the Shining Business Award', title: 'Award night', subtitle: 'TNCSEA 2026', position: '50% 28%',
+  const items = window.BT_HIGHLIGHTS = [
+    { image: 'a/photo-award-2.webp', alt: 'The founder holding the Shining Business Award', title: 'Award night', subtitle: 'TNCSEA 2026', position: '50% 28%', category: 'Award', date: '16 September 2026', place: 'D Theatre, Hextar World, Petaling Jaya', year: '2026',
       desc: 'Best Tarik & Co received the Shining Malaysian Beverage Innovation Excellence Award at the TNCSEA Shining Business Award 2026. The ceremony was held on 16 September 2026 at D Theatre, Hextar World in Petaling Jaya, where more than 100 awards were presented.' },
     { image: 'a/photo-pour-1.webp', alt: 'Teh tarik poured into a Best Tarik cup', title: 'The pour', subtitle: 'Premium Teh Tarik', position: '50% 40%',
       desc: 'Freshly pulled tea is poured over an iced Premium Teh Tarik, building a thick, silky froth on top. It is the last step of every cup, done by hand at the stall.' },
     { image: 'a/top-cham.webp', alt: 'Salted coffee cream seen from above', title: 'Salted coffee cream', subtitle: 'Cham Teh Tarik',
       desc: 'Cham brings tea and coffee together, the Malaysian way. Our Cham Teh Tarik is topped with a layer of salted coffee cream, which settles into soft swirls over the drink.' },
-    { image: 'a/photo-booth-pelangi-night.webp', alt: 'The Best Tarik stall lit up at night', title: 'The stall', subtitle: 'Jalan Sri Pelangi', position: '50% 62%',
+    { image: 'a/photo-booth-pelangi-night.webp', alt: 'The Best Tarik stall lit up at night', title: 'The stall', subtitle: 'Jalan Sri Pelangi', position: '50% 62%', category: 'The stall', place: 'Jalan Sri Pelangi, Johor Bahru',
       desc: 'The Best Tarik stall on Jalan Sri Pelangi, Johor Bahru, lit up for an evening service. A cart, a white table and the light-box logo: a small setup that travels with us.' },
     { image: 'a/base-close-matcha.webp', alt: 'Soy beancurd layer under matcha', title: 'Taufufah', subtitle: 'Matcha',
       desc: 'Every cup starts with a layer of silky soy beancurd (taufufah) at the bottom. Here it sits under Matcha Teh Tarik, so each sip mixes smooth tea with soft, spoonable beancurd.' },
@@ -540,7 +569,7 @@
       desc: 'A close look at the froth on a Premium Teh Tarik. Pulling the tea back and forth traps air, which gives the top its light, bubbly texture.' },
     { image: 'a/photo-made-by-hand.webp', alt: 'Pulling teh tarik at the stall', title: 'Made by hand', subtitle: 'At the stall', position: '50% 35%',
       desc: 'At the stall, every cup is made by hand, from the beancurd base to the final pour. This photo comes from a feature by @jbcityguide.' },
-    { image: 'a/photo-award-1.webp', alt: 'The award trophy and certificate', title: 'Street to stage', subtitle: 'Shining Business Award', position: '50% 40%',
+    { image: 'a/photo-award-1.webp', alt: 'The award trophy and certificate', title: 'Street to stage', subtitle: 'Shining Business Award', position: '50% 40%', category: 'Award', place: 'TNCSEA Shining Business Award 2026', year: '2026',
       desc: 'The trophy and certificate from the TNCSEA Shining Business Award 2026. From a car-boot stall in Johor Bahru to an awards stage in Petaling Jaya.' }
   ];
   const now = document.getElementById('highNow'), idx = document.getElementById('highIdx'),
@@ -567,6 +596,88 @@
 })();
 </script>
 
+<script>
+/* ---------- Brand Highlights, editorial journal: layered main photo + text panel ---------- */
+(function(){
+  const items = window.BT_HIGHLIGHTS; if (!items) return;
+  const $ = id => document.getElementById(id);
+  const stage = $('jrStage'), main = $('jrMain'), img = $('jrImg'), backs = stage.querySelectorAll('.jr-back img');
+  const year = $('jrYear'), copy = $('jrCopy'), cat = $('jrCat'), name = $('jrName'), meta = $('jrMeta'), desc = $('jrDesc');
+  const idx = $('jrIdx'), bar = $('jrBar');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, g = window.gsap;
+  const n = items.length; let cur = 0, busy = false;
+  $('jrTotal').textContent = String(n).padStart(2, '0');
+  const at = i => items[(i + n) % n];
+  const setImg = (el, it) => { el.src = it.image; el.style.objectPosition = it.position || '50% 50%'; };
+  function paintText(it){
+    cat.textContent = it.category || it.subtitle;
+    name.textContent = it.title;
+    meta.innerHTML = '';
+    [it.date, it.place || (it.category ? it.subtitle : '')].filter(Boolean).forEach(t => { const s = document.createElement('span'); s.textContent = t; meta.appendChild(s); });
+    meta.hidden = !meta.childNodes.length;
+    desc.textContent = it.desc;
+    year.textContent = it.year || '';
+  }
+  function paint(i){
+    const it = at(i);
+    setImg(img, it); img.alt = it.alt || it.title;
+    setImg(backs[0], at(i + 1)); setImg(backs[1], at(i + 2));
+    paintText(it);
+    idx.textContent = String(i + 1).padStart(2, '0');
+    bar.style.transform = `scaleX(${(i + 1) / n})`;
+    [at(i + 3), at(i - 1)].forEach(x => { const p = new Image(); p.src = x.image; });
+  }
+  function go(dir){
+    if (busy) return;
+    const next = (cur + dir + n) % n;
+    if (reduce || !g){ cur = next; paint(cur); return; }
+    busy = true;
+    const parts = [cat, name, meta, desc];
+    const tl = g.timeline({ defaults:{ ease:'power3.inOut' }, onComplete:()=>{ busy = false; } });
+    tl.to(main, { xPercent: -14 * dir, opacity: 0, scale: .96, duration: .38 }, 0)
+      .to(parts, { y: -14, opacity: 0, duration: .26, stagger: .04 }, 0)
+      .to(year, { opacity: 0, duration: .25 }, 0)
+      .to(stage.querySelectorAll('.jr-back'), { opacity: .35, duration: .3 }, 0)
+      .add(() => { cur = next; paint(cur); })
+      .fromTo(main, { xPercent: 14 * dir, opacity: 0, scale: 1.04 }, { xPercent: 0, opacity: 1, scale: 1, duration: .62, ease: 'power3.out' })
+      .fromTo(img, { scale: 1.12 }, { scale: 1, duration: 1.1, ease: 'power2.out' }, '<')
+      .to(stage.querySelectorAll('.jr-back'), { opacity: 1, duration: .6, ease: 'power2.out', stagger: .08 }, '<.1')
+      .fromTo(parts, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .55, stagger: .07, ease: 'power3.out' }, '<.08')
+      .fromTo(year, { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: .8, ease: 'power3.out' }, '<');
+  }
+  $('jrPrev').addEventListener('click', () => go(-1));
+  $('jrNext').addEventListener('click', () => go(1));
+  stage.addEventListener('keydown', e => { if (e.key === 'ArrowRight'){ e.preventDefault(); go(1); } if (e.key === 'ArrowLeft'){ e.preventDefault(); go(-1); } });
+  /* drag / swipe on the photo */
+  let sx = 0, sy = 0, dx = 0, down = false, horiz = null;
+  stage.addEventListener('pointerdown', e => { down = true; sx = e.clientX; sy = e.clientY; dx = 0; horiz = null; });
+  stage.addEventListener('pointermove', e => {
+    if (!down || busy) return;
+    const mx = e.clientX - sx, my = e.clientY - sy;
+    if (horiz === null && (Math.abs(mx) > 6 || Math.abs(my) > 6)) { horiz = Math.abs(mx) > Math.abs(my); if (horiz) stage.setPointerCapture(e.pointerId); }
+    if (!horiz) return;
+    dx = mx; if (!reduce) main.style.transform = `translateX(${dx * .35}px) rotate(${dx * .01}deg)`;
+  });
+  const end = () => {
+    if (!down) return; down = false;
+    if (horiz && Math.abs(dx) > 50) { main.style.transform = ''; go(dx < 0 ? 1 : -1); }
+    else if (horiz && g && !reduce) g.fromTo(main, { x: dx * .35, rotation: dx * .01 }, { x: 0, rotation: 0, duration: .4, ease: 'power3.out', onStart: () => { main.style.transform = ''; } });
+    else main.style.transform = '';
+  };
+  stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+  stage.addEventListener('dragstart', e => e.preventDefault());
+  paint(0);
+  /* first reveal on scroll */
+  if (g && window.ScrollTrigger && !reduce) {
+    g.timeline({ scrollTrigger: { trigger: '#journal', start: 'top 70%' } })
+      .from('.jr-title', { yPercent: 40, opacity: 0, duration: 1, ease: 'expo.out' })
+      .from(main, { y: 60, opacity: 0, rotation: -2, duration: 1.1, ease: 'expo.out' }, .1)
+      .from('.jr-back', { opacity: 0, duration: 1, stagger: .12, ease: 'power2.out' }, .35)
+      .from(['.jr-cat', '.jr-name', '.jr-meta', '.jr-desc', '.jr-ctrl'], { y: 24, opacity: 0, duration: .8, stagger: .08, ease: 'power3.out' }, .3)
+      .from('.jr-year', { x: 60, opacity: 0, duration: 1.2, ease: 'power3.out' }, .3);
+  }
+})();
+</script>
 <script>
 /* FoldText — React Bits (JS-CSS variant), ported to plain JavaScript.
    Same props and the same GSAP animation as the React component (paper / blinds / flip, hinge, stagger,
