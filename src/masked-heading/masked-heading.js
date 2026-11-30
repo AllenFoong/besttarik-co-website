@@ -35,7 +35,9 @@
     const el = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
     const measure = el('span', 'masked-heading__measure'); measure.setAttribute('aria-hidden', 'true');
     const wordEls = [], baseEls = [];
-    words.forEach(word => {
+    words.forEach((word, i) => {
+      /* real spaces between words (not inside them) so a line's trailing space collapses and centred lines stay centred */
+      if (i) measure.appendChild(document.createTextNode(' '));
       const w = el('span', 'masked-heading__word'); w.appendChild(document.createTextNode(word));
       const b = el('i', 'masked-heading__baseline'); w.appendChild(b);
       measure.appendChild(w); wordEls.push(w); baseEls.push(b);
