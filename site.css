@@ -240,7 +240,7 @@ button{font:inherit;color:inherit}
 .find{background:var(--tea);color:var(--cream);padding-block:clamp(96px,13vw,170px) calc(48px + env(safe-area-inset-bottom,0px));position:relative;overflow:hidden}
 .find::before{content:"";position:absolute;right:-30%;top:-20%;width:90vmax;height:90vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(232,120,37,.22),rgba(232,120,37,0));pointer-events:none}
 .find .eyebrow{color:rgba(245,235,221,.72)}
-.find h2{font-size:clamp(3.4rem,15vw,9rem);margin-top:1.2rem;color:var(--cream)}
+.find h2{font-size:clamp(2.8rem,11vw,6.5rem);margin-top:1.2rem;color:var(--cream)}
 .find h2 em{color:var(--brand)}
 /* "Come find us.": original display serif, upright (no italic) */
 .find h2 em{font-style:normal}
