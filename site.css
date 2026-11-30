@@ -822,3 +822,25 @@ button{font:inherit;color:inherit}
 @media (min-width:900px){.mpage-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.mpage .mile-photo{max-width:460px;justify-self:end}}
 .mfoot{padding-block:clamp(56px,8vw,96px) calc(40px + env(safe-area-inset-bottom,0px))}
 .mfoot .foot{margin-top:clamp(40px,6vw,72px)}
+
+/* ---------- home: Our Story teaser (Delta "The journey of coffee" style) ---------- */
+.sj{--peach:#F2D4BE;--sj-line:#D9E8A6;position:relative;isolation:isolate;overflow:hidden;min-height:max(100svh,640px);display:flex;align-items:center;color:var(--peach);background:var(--tea)}
+.sj-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.sj::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(40,24,16,.7) 0%,rgba(40,24,16,.5) 45%,rgba(40,24,16,.78) 100%)}
+.sj-in{width:100%;max-width:1240px;margin:0 auto;padding:clamp(96px,12vw,140px) var(--gutter-r) clamp(72px,9vw,110px) var(--gutter-l);text-align:center}
+.sj-title{margin:0;font:600 clamp(3.6rem,17vw,9rem)/.88 "Oswald","Bebas Neue","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.005em;color:var(--peach);text-shadow:0 2px 24px rgba(30,15,6,.25)}
+.sj-title span{display:block}
+.sj-title small{display:inline-block;vertical-align:top;margin:.12em .16em 0 .14em;font-size:.46em;font-weight:400;line-height:1}
+.sj-chips{list-style:none;margin:clamp(40px,6vw,72px) calc(-1*var(--gutter-r)) 0 calc(-1*var(--gutter-l));padding:4px var(--gutter-r) 4px var(--gutter-l);display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;justify-content:flex-start}
+.sj-chips::-webkit-scrollbar{display:none}
+.sj-chips li{flex:none;scroll-snap-align:center}
+.sj-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;width:clamp(150px,40vw,200px);aspect-ratio:1;border:1px solid var(--sj-line);border-radius:50%;color:var(--peach);text-decoration:none;font:500 .95rem/1.2 var(--f-body);background:rgba(40,24,16,.12);transition:background-color .3s ease,transform .3s var(--ease-out)}
+.sj-chip svg{width:44px;height:44px}
+.sj-chip:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.sj-chip:hover{background:rgba(242,212,190,.14)}}
+.sj-cta{margin-top:clamp(36px,5vw,56px)}
+@media (min-width:900px){.sj-chips{justify-content:center;overflow:visible;margin-inline:0;padding-inline:0;gap:20px}}
+/* story page */
+.spage{padding-top:calc(120px + env(safe-area-inset-top,0px))}
+.spage h1{font-size:clamp(3rem,12vw,7rem);margin-top:1.2rem}
+.spage .story-row{scroll-margin-top:96px}
