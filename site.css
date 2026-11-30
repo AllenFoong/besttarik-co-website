@@ -403,6 +403,8 @@ button{font:inherit;color:inherit}
 .v1stage .hero-content{display:flex;justify-content:space-between;align-items:stretch;width:100%;height:100%;position:relative}
 .v1stage .main-title,.v1stage .side-title{font-family:var(--font-heading);font-size:clamp(5rem,10vw,12rem);line-height:.8;font-weight:400;white-space:nowrap;color:var(--text)}
 .v1stage .main-title .soft,.v1stage .side-title .soft{color:var(--accent)}
+/* desktop "Five Ways": same Source Serif 4 (upright) as the hero film captions */
+@media (min-width:861px){.v1stage .main-title{font-family:"Source Serif 4",Georgia,serif;font-style:normal;font-weight:400;letter-spacing:-.025em;line-height:.9}}
 /* far background: tea leaves */
 .v1stage .leaves{position:absolute;inset:0;pointer-events:none;z-index:-1}
 .v1stage .leaf{position:absolute;width:60px;height:60px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 5px 12px rgba(60,35,15,.18))}
