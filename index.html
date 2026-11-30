@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Oswald:wght@400;600&family=Manrope:wght@400;500;600;700&family=Inter:wght@800&family=Source+Serif+4:opsz,wght@8..60,400&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="preload" as="image" href="a/hero-poster.jpg">
-<link rel="stylesheet" href="site.css?v=202611301753">
+<link rel="stylesheet" href="site.css?v=202611301804">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="mark" viewBox="0 0 26 34">
@@ -104,6 +104,12 @@
     </div>
   </div>
   <p class="sr-only" id="live" aria-live="polite"></p>
+</section>
+
+<!-- Barrage band: two CurvedLoop lines (brand phrases for now; real customer comments to be swapped in) -->
+<section class="loops" aria-label="Best Tarik and Co in a few words">
+  <div class="loop-row" id="loopA"></div>
+  <div class="loop-row" id="loopB"></div>
 </section>
 
 <!-- 2. Our story: Delta-style teaser, the full story lives on story.html -->
@@ -385,6 +391,24 @@
 })();
 </script>
 
+<script src="src/curved-loop/curved-loop.js?v=202611301804"></script>
+<script>
+/* barrage band: two curved lines running in opposite directions; drag to fling, speeds up with scrolling */
+(function(){
+  if (!window.CurvedLoop) return;
+  const phone = matchMedia('(max-width:700px)').matches;
+  CurvedLoop(document.getElementById('loopA'), {
+    marqueeText: 'Pulled by hand  ✦  Silky taufufah  ✦  Made in Johor Bahru  ✦  One cup at a time',
+    shape: 'wave', curveAmount: phone ? 90 : 120, speed: 1.2, direction: 'left', fontSize: 64, fontWeight: 600,
+    className: 'loop-text', color: '#382219', edgeFade: .15, scrollBoost: 1.5
+  });
+  CurvedLoop(document.getElementById('loopB'), {
+    marqueeText: 'Premium  ✦  Cham  ✦  Matcha  ✦  Taro  ✦  Jasmine Seasalt',
+    shape: 'wave', curveAmount: phone ? -90 : -120, speed: 1, direction: 'right', fontSize: 64, fontWeight: 600,
+    className: 'loop-text', color: '#A95C25', outline: true, edgeFade: .15, scrollBoost: 1.5
+  });
+})();
+</script>
 <script src="src/stack/stack.js?v=202611301738"></script>
 <script>
 /* ---------- Brand Highlights: Stack of real photos (drag / flick the top card, autoplay) + editorial text panel ---------- */

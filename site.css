@@ -981,3 +981,10 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 .jr-pattern i:first-of-type{left:0}
 .jr-pattern i:last-of-type{right:0;transform:scaleX(-1)}
 @media (max-width:899px){.jr-pattern i{width:52vw;opacity:.16;-webkit-mask-image:none;mask-image:none}}
+
+/* ---------- barrage band: CurvedLoop (src/curved-loop) ---------- */
+.loops{position:relative;overflow:hidden;background:var(--cream);padding-block:clamp(28px,5vw,64px);display:grid;gap:clamp(0px,1vw,12px)}
+.curved-loop-jacket{display:flex;align-items:center;justify-content:center;width:100%;user-select:none;-webkit-user-select:none}
+.curved-loop-svg{width:100%;aspect-ratio:100/12;overflow:visible;display:block;-webkit-user-select:none;user-select:none;text-transform:uppercase;line-height:1}
+.loop-text{font-family:"Oswald","Bebas Neue","Arial Narrow",sans-serif;letter-spacing:.01em}
+@media (max-width:700px){.loops .curved-loop-svg{width:220%;flex:none}.loops .curved-loop-jacket{overflow:hidden}}
