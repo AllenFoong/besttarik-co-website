@@ -988,3 +988,4 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 .curved-loop-svg{width:100%;aspect-ratio:100/12;overflow:visible;display:block;-webkit-user-select:none;user-select:none;text-transform:uppercase;line-height:1}
 .loop-text{font-family:"Oswald","Bebas Neue","Arial Narrow",sans-serif;letter-spacing:.01em}
 @media (max-width:700px){.loops .curved-loop-svg{width:220%;flex:none}.loops .curved-loop-jacket{overflow:hidden}}
+.loops--in-stage{position:absolute;left:0;right:0;bottom:calc(4% + env(safe-area-inset-bottom,0px));z-index:4;background:none;padding-block:0;pointer-events:auto}
