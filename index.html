@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Oswald:wght@400;600&family=Manrope:wght@400;500;600;700&family=Inter:wght@800&family=Source+Serif+4:opsz,wght@8..60,400&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="preload" as="image" href="a/hero-poster.jpg">
-<link rel="stylesheet" href="site.css?v=202611301808">
+<link rel="stylesheet" href="site.css?v=202612011457">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="mark" viewBox="0 0 26 34">
@@ -395,7 +395,7 @@
 <script>
 /* barrage band: two curved lines running in opposite directions; drag to fling, speeds up with scrolling */
 (function(){
-  if (!window.CurvedLoop) return;
+  if (!window.CurvedLoop || !matchMedia('(max-width:860px)').matches) return;
   const phone = matchMedia('(max-width:700px)').matches;
   /* phones: the band sits in the empty lower part of the drinks stage, under the cup */
   if (matchMedia('(max-width:860px)').matches) { const band = document.querySelector('.loops'), stage = document.getElementById('drinks'); if (band && stage) { band.classList.add('loops--in-stage'); stage.appendChild(band); } }
