@@ -1004,6 +1004,10 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 @media (max-width:860px){
   .loops--ribbons .loop-row{height:52px;left:-10vw;width:120vw}
   .loops--ribbons .curved-loop-svg{width:300vw}
-  .loops--ribbons #loopA{top:114px;transform:rotate(-4deg)}
-  .loops--ribbons #loopB{top:164px;transform:rotate(3deg)}
+  .loops--ribbons #loopA{top:134px;transform:rotate(-4deg)}
+  .loops--ribbons #loopB{top:134px;transform:rotate(4deg)}
+}
+/* phones: flavour name centred in the empty space under the cup (eyebrow stays top-left) */
+@media (max-width:860px){
+  .v1stage .hero-content .side-title.drink-name{position:absolute;left:0;right:0;bottom:calc(16% + env(safe-area-inset-bottom,0px));margin:0;align-self:auto;align-items:center;text-align:center;font-size:clamp(2.4rem,11vw,3.2rem);z-index:6;pointer-events:none}
 }
