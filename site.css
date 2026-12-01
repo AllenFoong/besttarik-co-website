@@ -989,5 +989,12 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 .loop-text{font-family:"Oswald","Bebas Neue","Arial Narrow",sans-serif;letter-spacing:.01em}
 @media (max-width:700px){.loops .curved-loop-svg{width:220%;flex:none}.loops .curved-loop-jacket{overflow:hidden}}
 .loops--in-stage{position:absolute;left:0;right:0;bottom:calc(4% + env(safe-area-inset-bottom,0px));z-index:4;background:none;padding-block:0;pointer-events:auto}
-/* desktop: the band looked out of place under the drinks stage, so it is phone-only (inside the stage) */
-@media (min-width:861px){.loops{display:none}}
+/* desktop: two crossed ribbons sitting on the seam between Drinks and The Story of Tarik */
+.loops--ribbons{position:relative;z-index:6;height:0;padding:0;display:block;overflow:visible;overflow-x:clip;background:none}
+.loops--ribbons::before{content:"";position:absolute;left:0;right:0;top:-120px;height:300px;pointer-events:none}
+.loops--ribbons .loop-row{position:absolute;left:-6vw;width:112vw;height:clamp(68px,5.4vw,96px);display:flex;align-items:center;overflow:hidden;
+  box-shadow:0 18px 40px -18px rgba(30,15,6,.45)}
+.loops--ribbons .loop-row .curved-loop-jacket{flex:none}
+.loops--ribbons #loopA{top:-40px;background:var(--tea);transform:rotate(-3.2deg);z-index:2}
+.loops--ribbons #loopB{top:-40px;background:var(--brand);transform:rotate(3.2deg);z-index:1}
+.loops--ribbons .loop-text{letter-spacing:.04em}
