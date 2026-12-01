@@ -998,3 +998,9 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 .loops--ribbons #loopA{top:-40px;background:var(--tea);transform:rotate(-3.2deg);z-index:2}
 .loops--ribbons #loopB{top:-40px;background:var(--brand);transform:rotate(3.2deg);z-index:1}
 .loops--ribbons .loop-text{letter-spacing:.04em}
+@media (max-width:860px){
+  .loops--ribbons .loop-row{height:52px;left:-10vw;width:120vw}
+  .loops--ribbons .curved-loop-svg{width:300vw}
+  .loops--ribbons #loopA{top:-46px;transform:rotate(-4deg)}
+  .loops--ribbons #loopB{top:4px;transform:rotate(3deg)}
+}
