@@ -728,7 +728,7 @@ const FLAVORS = [
   {id:'jasmine', name:'Jasmine Seasalt',   ink:'#B8862A', cream:'Jasmine salted cream', bg:['#FFFDF6','#F5EDDA','#E5D5B2']}
 ];
 const [A, ING] = await Promise.all([fetch('a/assets.json').then(r=>r.json()), fetch('a/ingredients.json').then(r=>r.json())]);
-let cur = 0, isSwitching = false, switchSpin = 0;
+let cur = 0, isSwitching = false, switchSpin = 0, switchId = 0, safetyTimer = 0;
 /* auto-advance: rest on each drink for about 2.5 s, then spin to the next; pauses while a card is hovered */
 const HOLD = 2500; let nextAt = performance.now() + 3000, hoverHold = false;
 
@@ -893,7 +893,9 @@ function switchFlavor(f){
     }});
 
   // safety net: never let a slow device leave the stage locked
-  setTimeout(()=>{ if (isSwitching){ isSwitching = false; nextAt = performance.now() + HOLD; } }, 4500);
+  /* only this switch's own timer may unlock it (an old timer used to fire in the middle of the next switch, so the floating loop took over and the pieces snapped) */
+  const myId = ++switchId; clearTimeout(safetyTimer);
+  safetyTimer = setTimeout(()=>{ if (isSwitching && switchId === myId){ isSwitching = false; nextAt = performance.now() + HOLD; } }, 4500);
   // ingredients implode into the cup, swap, and burst back out
   let done = 0;
   allPieces.forEach((p,i)=>{
@@ -910,7 +912,7 @@ function switchFlavor(f){
       .to(p, {x:cx, y:cy, rotation:a0+45, scale:.1, opacity:0, duration:.5, ease:'power2.in', onComplete(){ p.src = pieceSrc(f.id, i); p.dataset.f = f.id; heroCenter.style.zIndex = 50; }})
       .to(p, {duration:.3})
       .to(p, {onStart(){ heroCenter.style.zIndex = 1; }, x:nx, y:ny, rotation:a0+90, scale:1, opacity:'', duration:.9, ease:'back.out(1.5)',
-        onComplete(){ p.dataset.angle = a0+90; p.dataset.baseX = nx; p.dataset.baseY = ny; p.dataset.rx = 0; p.dataset.ry = 0; p.dataset.settle = performance.now(); gsap.set(p, {clearProps:'opacity'}); if (++done === allPieces.length){ isSwitching = false; nextAt = performance.now() + HOLD; } }});
+        onComplete(){ p.dataset.angle = a0+90; p.dataset.baseX = nx; p.dataset.baseY = ny; p.dataset.rx = 0; p.dataset.ry = 0; p.dataset.settle = performance.now(); gsap.set(p, {clearProps:'opacity'}); if (++done === allPieces.length){ clearTimeout(safetyTimer); isSwitching = false; nextAt = performance.now() + HOLD; } }});
   });
 }
 
