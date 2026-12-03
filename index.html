@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Oswald:wght@400;600&family=Manrope:wght@400;500;600;700&family=Inter:wght@800&family=Source+Serif+4:opsz,wght@8..60,400&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="preload" as="image" href="a/hero-poster.jpg">
-<link rel="stylesheet" href="site.css?v=202612011547">
+<link rel="stylesheet" href="site.css?v=202612031715">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="mark" viewBox="0 0 26 34">
@@ -27,6 +27,7 @@
     <a href="#drinks">Drinks</a>
     <a href="story.html">Our Story</a>
     <a href="#highlights">Highlights</a>
+    <a href="#events">Events</a>
     <a href="#find">Find Us</a>
     <a href="milestone.html">Milestones</a>
   </nav>
@@ -36,8 +37,9 @@
   <a href="#drinks"><span>01</span>Drinks</a>
   <a href="story.html"><span>02</span>Our Story</a>
   <a href="#highlights"><span>03</span>Highlights</a>
-  <a href="#find"><span>04</span>Find Us</a>
-  <a href="milestone.html"><span>05</span>Milestones</a>
+  <a href="#events"><span>04</span>Private Events</a>
+  <a href="#find"><span>05</span>Find Us</a>
+  <a href="milestone.html"><span>06</span>Milestones</a>
   <p>Johor Bahru &middot; @besttarik.co</p>
 </nav>
 
@@ -211,6 +213,47 @@
       <p class="jr-count"><b id="jrIdx">01</b> / <span id="jrTotal">10</span></p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- 3c. Private events & partnerships: enquiry form that opens a prefilled WhatsApp chat (or an Instagram DM until a number is added) -->
+<section class="ev" id="events" aria-labelledby="ev-t">
+  <div class="wrap ev-grid">
+    <div class="ev-intro">
+      <div class="eyebrow">Private Events &amp; Partnerships</div>
+      <h2 class="ev-title" id="ev-t">Bring the pull <em>to you.</em></h2>
+      <p class="ev-lede">We pour at private events too. Planning a company gathering, a launch, a celebration, or a collaboration with your brand? Tell us a little about it and we will get back to you.</p>
+      <ul class="ev-list">
+        <li>Company events and office gatherings</li>
+        <li>Launches, markets and pop-ups</li>
+        <li>Weddings, birthdays and private parties</li>
+        <li>Brand and business collaborations</li>
+      </ul>
+    </div>
+    <form class="ev-form" id="evForm" novalidate>
+      <div class="ev-row">
+        <label class="ev-field"><span>Your name</span><input name="name" autocomplete="name" required></label>
+        <label class="ev-field"><span>Company / brand</span><input name="company" autocomplete="organization"></label>
+      </div>
+      <div class="ev-row">
+        <label class="ev-field"><span>Type of enquiry</span>
+          <select name="type" required>
+            <option value="">Choose one</option>
+            <option>Company event</option><option>Launch, market or pop-up</option><option>Wedding or private party</option><option>Brand collaboration</option><option>Something else</option>
+          </select></label>
+        <label class="ev-field"><span>Event date</span><input name="date" type="date"></label>
+      </div>
+      <div class="ev-row">
+        <label class="ev-field"><span>Number of guests</span><input name="guests" inputmode="numeric" placeholder="e.g. 80"></label>
+        <label class="ev-field"><span>Location</span><input name="where" placeholder="e.g. Johor Bahru"></label>
+      </div>
+      <label class="ev-field"><span>Tell us about it</span><textarea name="msg" rows="4" placeholder="What is the occasion, and what would you like from us?"></textarea></label>
+      <div class="ev-send">
+        <button class="pill solid ev-btn" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>Send enquiry</button>
+        <p class="ev-note" id="evNote">Opens a chat with us with your details filled in.</p>
+      </div>
+      <p class="ph ev-ph">To add: WhatsApp number (or email) for event enquiries. Until then, the message opens our Instagram DMs.</p>
+    </form>
   </div>
 </section>
 
@@ -393,6 +436,33 @@
 })();
 </script>
 
+<script>
+/* event enquiry: compose the message, then WhatsApp (when a number is set) or Instagram DM with the text copied */
+(function(){
+  const WHATSAPP = '';  /* To add: number in international format without + or spaces, e.g. 60123456789 */
+  const form = document.getElementById('evForm'), note = document.getElementById('evNote'); if (!form) return;
+  if (WHATSAPP) { const ph = form.querySelector('.ev-ph'); if (ph) ph.remove(); }
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(form));
+    const bad = ['name','type'].filter(k => !String(f[k] || '').trim());
+    form.querySelectorAll('.ev-field').forEach(l => l.classList.toggle('is-bad', bad.includes((l.querySelector('[name]')||{}).name)));
+    if (bad.length) { note.textContent = 'Please add your name and the type of enquiry.'; form.querySelector('[name="' + bad[0] + '"]').focus(); return; }
+    const lines = ['Hi Best Tarik & Co! Event / partnership enquiry:', '', 'Name: ' + f.name.trim()];
+    if (f.company.trim()) lines.push('Company / brand: ' + f.company.trim());
+    lines.push('Type: ' + f.type);
+    if (f.date) lines.push('Date: ' + new Date(f.date + 'T00:00').toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' }));
+    if (f.guests.trim()) lines.push('Guests: ' + f.guests.trim());
+    if (f.where.trim()) lines.push('Location: ' + f.where.trim());
+    if (f.msg.trim()) lines.push('', f.msg.trim());
+    const text = lines.join('\n');
+    if (WHATSAPP) { window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text), '_blank', 'noopener'); note.textContent = 'WhatsApp opened with your message. Just press send.'; return; }
+    let copied = false; try { await navigator.clipboard.writeText(text); copied = true; } catch (_) {}
+    window.open('https://ig.me/m/besttarik.co', '_blank', 'noopener');
+    note.textContent = copied ? 'Your message is copied. Paste it into the Instagram chat that just opened.' : 'Instagram opened. Please send us your details there.';
+  });
+})();
+</script>
 <script src="src/curved-loop/curved-loop.js?v=202611301804"></script>
 <script>
 /* barrage band (CurvedLoop)

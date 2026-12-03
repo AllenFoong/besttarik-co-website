@@ -1011,3 +1011,28 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 @media (max-width:860px){
   .v1stage .hero-content .side-title.drink-name{position:absolute;left:0;right:0;bottom:calc(16% + env(safe-area-inset-bottom,0px));margin:0;align-self:auto;align-items:center;text-align:center;font-size:clamp(2.4rem,11vw,3.2rem);z-index:6;pointer-events:none}
 }
+
+/* ---------- Private events & partnerships (#events) ---------- */
+.ev{position:relative;background:linear-gradient(180deg,var(--cream) 0%,#EFE0CC 100%);padding-block:clamp(80px,10vw,140px)}
+.ev-grid{display:grid;gap:clamp(36px,5vw,80px);align-items:start}
+.ev-title{font:400 clamp(3rem,10vw,6.6rem)/.9 "Instrument Serif","Cormorant Garamond",Georgia,serif;letter-spacing:-.02em;color:var(--tea);margin-top:.9rem}
+.ev-title em{font-style:italic;color:var(--tarik)}
+.ev-lede{margin-top:1.4rem;max-width:44ch;font-size:1.06rem;line-height:1.75;color:var(--tea-soft)}
+.ev-list{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;gap:.7rem}
+.ev-list li{display:flex;align-items:center;gap:.8rem;font:500 .98rem/1.4 var(--f-body);color:var(--tea)}
+.ev-list li::before{content:"";flex:none;width:22px;height:2px;background:var(--brand)}
+.ev-form{display:grid;gap:16px;padding:clamp(22px,3vw,36px);border-radius:18px;background:rgba(255,250,243,.72);border:1px solid rgba(56,34,25,.1);box-shadow:0 30px 60px -36px rgba(56,34,25,.45)}
+.ev-row{display:grid;gap:16px}
+.ev-field{display:grid;gap:6px;min-width:0}
+.ev-field>span{font:600 .7rem/1 var(--f-body);letter-spacing:.18em;text-transform:uppercase;color:var(--tea-soft)}
+.ev-field :is(input,select,textarea){width:100%;min-height:48px;padding:.75rem .9rem;border:1px solid rgba(56,34,25,.18);border-radius:10px;background:#fff;color:var(--tea);font:400 1rem/1.4 var(--f-body);transition:border-color .2s ease,box-shadow .2s ease}
+.ev-field textarea{resize:vertical;min-height:110px}
+.ev-field :is(input,select,textarea):focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(252,140,39,.22)}
+.ev-field.is-bad :is(input,select){border-color:#C2410C}
+.ev-send{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:4px}
+.ev-btn{border:0;cursor:pointer}
+.ev-btn svg{width:18px;height:18px}
+.ev-note{font-size:.86rem;color:var(--tea-soft)}
+.ev-ph{font-size:.8rem}
+@media (min-width:700px){.ev-row{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.ev-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}.ev-intro{position:sticky;top:120px}}
