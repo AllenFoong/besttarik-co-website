@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Oswald:wght@400;600&family=Manrope:wght@400;500;600;700&family=Inter:wght@800&family=Source+Serif+4:opsz,wght@8..60,400&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="preload" as="image" href="a/hero-poster.jpg">
-<link rel="stylesheet" href="site.css?v=202612031720">
+<link rel="stylesheet" href="site.css?v=202612031744">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="mark" viewBox="0 0 26 34">
@@ -241,6 +241,7 @@
       </svg>
     </div>
     <div class="ev-card">
+      <div class="ev-printer" aria-hidden="true"><span class="ev-led"></span><span class="ev-slot"></span></div>
       <svg class="ev-stamp" viewBox="0 0 120 120" aria-hidden="true">
         <defs><path id="evRing" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
         <g class="ev-stamp-ring"><text><textPath href="#evRing" textLength="272" lengthAdjust="spacing">BEST TARIK &amp; CO ✦ PRIVATE EVENTS ✦</textPath></text></g>
@@ -276,6 +277,18 @@
       </div>
       <p class="ph ev-ph">To add: WhatsApp number (or email) for event enquiries. Until then, the message opens our Instagram DMs.</p>
     </form>
+      <div class="ev-receipt" id="evReceipt" role="status" hidden>
+        <div class="ev-paper">
+          <p class="ev-r-brand">Best Tarik &amp; Co</p>
+          <p class="ev-r-sub">Event enquiry</p>
+          <p class="ev-r-when" id="evWhen"></p>
+          <dl class="ev-r-lines" id="evLines"></dl>
+          <p class="ev-r-thanks">Thank you!</p>
+          <p class="ev-r-small" id="evRNote"></p>
+          <a class="ev-r-go" id="evGo" href="https://ig.me/m/besttarik.co" target="_blank" rel="noopener"><span id="evGoText">Open Instagram chat</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          <button class="ev-r-back" id="evBack" type="button">Edit enquiry</button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -480,6 +493,41 @@
     g.fromTo('.ev-stream', { strokeDasharray: '0 400' }, { strokeDasharray: '400 0', ease: 'none',
       scrollTrigger: { trigger: '.ev-pull', start: 'top 70%', end: 'center 45%', scrub: 1 } });
   }
+  /* ---------- printer: the ticket feeds into the slot, a receipt prints out line by line ---------- */
+  const card = document.querySelector('.ev-card'), receipt = document.getElementById('evReceipt'), paper = receipt.querySelector('.ev-paper');
+  const linesEl = document.getElementById('evLines'), go = document.getElementById('evGo');
+  function printReceipt(f, text, copied){
+    const rows = [['Name', f.name.trim()], ['Company', f.company.trim()], ['Type', f.type],
+      ['Date', f.date ? new Date(f.date + 'T00:00').toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' }) : ''],
+      ['Guests', f.guests.trim()], ['Location', f.where.trim()], ['Note', f.msg.trim().slice(0, 90) + (f.msg.trim().length > 90 ? '…' : '')]].filter(r => r[1]);
+    linesEl.innerHTML = '';
+    rows.forEach(([k, v]) => { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = v; linesEl.append(dt, dd); });
+    document.getElementById('evWhen').textContent = new Date().toLocaleString('en-GB', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
+    if (WHATSAPP) { go.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text); document.getElementById('evGoText').textContent = 'Send on WhatsApp'; document.getElementById('evRNote').textContent = 'Your message is ready in the chat. Just press send.'; }
+    else { go.href = 'https://ig.me/m/besttarik.co'; document.getElementById('evGoText').textContent = 'Open Instagram chat'; document.getElementById('evRNote').textContent = copied ? 'Message copied. Paste it into the chat.' : 'Send us these details in the chat.'; }
+    const parts = paper.querySelectorAll('.ev-r-brand,.ev-r-sub,.ev-r-when,.ev-r-lines dt,.ev-r-lines dd,.ev-r-thanks,.ev-r-small,.ev-r-go,.ev-r-back');
+    card.style.minHeight = card.offsetHeight + 'px';
+    card.classList.add('is-printing'); card.classList.remove('is-sent');
+    if (reduce || !g) { form.hidden = true; receipt.hidden = false; card.classList.add('is-sent'); card.style.minHeight = ''; go.focus({ preventScroll: true }); return; }
+    const feed = g.timeline();
+    feed.fromTo('.ev-printer', { yPercent: -60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .35, ease: 'back.out(2)' })
+      /* the ticket is pulled up into the slot in small mechanical steps */
+      .to(form, { clipPath: 'inset(0% 0% 100% 0%)', y: -40, duration: 1, ease: 'steps(14)' }, '+=.05')
+      .to(card, { x: 1.5, duration: .05, repeat: 19, yoyo: true, ease: 'none' }, '<')
+      .add(() => { form.hidden = true; receipt.hidden = false; g.set(form, { clearProps: 'clipPath,transform' }); })
+      /* the receipt comes out of the slot, line by line */
+      .fromTo(paper, { clipPath: 'inset(0% 0% 100% 0%)', y: -12 }, { clipPath: 'inset(0% 0% 0% 0%)', y: 0, duration: 1.8, ease: 'steps(22)' })
+      .from(parts, { opacity: 0, duration: .01, stagger: 1.8 / parts.length }, '<')
+      .to(card, { x: -1.2, duration: .045, repeat: 30, yoyo: true, ease: 'none' }, '<')
+      .add(() => { card.classList.add('is-sent'); card.style.minHeight = ''; g.set(card, { x: 0 }); })
+      .to('.ev-printer', { opacity: .85, duration: .4 }, '+=.2');
+  }
+  document.getElementById('evBack').addEventListener('click', () => {
+    card.classList.remove('is-printing', 'is-sent'); receipt.hidden = true; form.hidden = false;
+    if (g && !reduce) { g.set('.ev-printer', { clearProps: 'all' }); g.fromTo(form, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .5, ease: 'power3.out', clearProps: 'all' }); }
+    note.textContent = 'Opens a chat with us with your details filled in.';
+    form.querySelector('[name="name"]').focus();
+  });
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(form));
@@ -494,11 +542,9 @@
     if (f.where.trim()) lines.push('Location: ' + f.where.trim());
     if (f.msg.trim()) lines.push('', f.msg.trim());
     const text = lines.join('\n');
-    document.querySelector('.ev-card').classList.remove('is-sent'); void document.querySelector('.ev-card').offsetWidth; document.querySelector('.ev-card').classList.add('is-sent');
-    if (WHATSAPP) { window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text), '_blank', 'noopener'); note.textContent = 'WhatsApp opened with your message. Just press send.'; return; }
-    let copied = false; try { await navigator.clipboard.writeText(text); copied = true; } catch (_) {}
-    window.open('https://ig.me/m/besttarik.co', '_blank', 'noopener');
-    note.textContent = copied ? 'Your message is copied. Paste it into the Instagram chat that just opened.' : 'Instagram opened. Please send us your details there.';
+    /* copy now, while we still have the click (clipboard needs it) */
+    let copied = false; if (!WHATSAPP) { try { await navigator.clipboard.writeText(text); copied = true; } catch (_) {} }
+    printReceipt(f, text, copied);
   });
 })();
 </script>
