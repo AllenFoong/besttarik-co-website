@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Oswald:wght@400;600&family=Manrope:wght@400;500;600;700&family=Inter:wght@800&family=Source+Serif+4:opsz,wght@8..60,400&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="preload" as="image" href="a/hero-poster.jpg">
-<link rel="stylesheet" href="site.css?v=202612031753">
+<link rel="stylesheet" href="site.css?v=202612031758">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="mark" viewBox="0 0 26 34">
@@ -270,7 +270,21 @@
             <li role="option" id="evOpt4" data-value="Something else" aria-selected="false"><span class="ev-opt-n">05</span><span class="ev-opt-t">Something else</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li>
           </ul>
         </div>
-        <label class="ev-field"><span>Event date</span><input name="date" type="date"></label>
+        <div class="ev-field ev-date" id="evDate">
+          <span id="evDateLbl">Event date</span>
+          <input type="hidden" name="date" value="">
+          <button type="button" class="ev-sel-btn ev-date-btn" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="evDateLbl evDateVal"><span class="ev-sel-val is-empty" id="evDateVal">Pick a date</span><svg class="ev-cal-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button>
+          <div class="ev-cal" role="dialog" aria-label="Choose event date" hidden>
+            <div class="ev-cal-head">
+              <button type="button" class="ev-cal-nav" data-step="-1" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+              <p class="ev-cal-title" aria-live="polite"></p>
+              <button type="button" class="ev-cal-nav" data-step="1" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+            </div>
+            <div class="ev-cal-week" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+            <div class="ev-cal-grid" role="grid"></div>
+            <div class="ev-cal-foot"><button type="button" class="ev-cal-clear">Clear</button><span>Not sure yet? Leave it empty.</span></div>
+          </div>
+        </div>
       </div>
       <div class="ev-row">
         <label class="ev-field"><span>Number of guests</span><input name="guests" inputmode="numeric" placeholder="e.g. 80"></label>
@@ -559,6 +573,54 @@
       else if (e.key.length === 1) { const k = opts.findIndex(o => o.dataset.value.toLowerCase().startsWith(e.key.toLowerCase())); if (k >= 0) mark(k); }
     });
     opts.forEach((o, i) => { o.addEventListener('click', () => choose(i)); o.addEventListener('pointermove', () => mark(i)); });
+    document.addEventListener('pointerdown', e => { if (!box.contains(e.target)) close(false); });
+  })();
+  /* custom date picker for "Event date" (month grid, past days disabled, keyboard support) */
+  (function(){
+    const box = document.getElementById('evDate'), btn = box.querySelector('.ev-date-btn'), cal = box.querySelector('.ev-cal'),
+      grid = cal.querySelector('.ev-cal-grid'), title = cal.querySelector('.ev-cal-title'), val = document.getElementById('evDateVal'), input = box.querySelector('input[name="date"]');
+    const today = new Date(); today.setHours(0,0,0,0);
+    const iso = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    let view = new Date(today.getFullYear(), today.getMonth(), 1), focus = new Date(today), dir = 0;
+    function render(){
+      title.textContent = view.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+      cal.querySelector('[data-step="-1"]').disabled = view <= new Date(today.getFullYear(), today.getMonth(), 1);
+      grid.innerHTML = '';
+      const lead = (view.getDay() + 6) % 7, days = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+      for (let i = 0; i < lead; i++) grid.appendChild(document.createElement('span'));
+      for (let d = 1; d <= days; d++) {
+        const date = new Date(view.getFullYear(), view.getMonth(), d), b = document.createElement('button');
+        b.type = 'button'; b.textContent = d; b.dataset.iso = iso(date); b.setAttribute('aria-label', date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
+        b.tabIndex = iso(date) === iso(focus) ? 0 : -1;
+        if (date < today) b.disabled = true;
+        if (iso(date) === iso(today)) b.classList.add('is-today');
+        if (input.value === iso(date)) { b.classList.add('is-sel'); b.setAttribute('aria-pressed', 'true'); }
+        grid.appendChild(b);
+      }
+      if (dir && window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) gsap.fromTo(grid, { x: 24 * dir, opacity: 0 }, { x: 0, opacity: 1, duration: .35, ease: 'power3.out' });
+      dir = 0;
+    }
+    const focusDay = () => { const b = grid.querySelector(`[data-iso="${iso(focus)}"]`); if (b && !b.disabled) b.focus(); };
+    function move(n){ const f = new Date(focus); f.setDate(f.getDate() + n); if (f < today) return; focus = f;
+      if (f.getMonth() !== view.getMonth() || f.getFullYear() !== view.getFullYear()) { dir = Math.sign(n); view = new Date(f.getFullYear(), f.getMonth(), 1); }
+      render(); focusDay(); }
+    const open = () => { if (!cal.hidden) return; focus = input.value ? new Date(input.value + 'T00:00') : new Date(today); view = new Date(focus.getFullYear(), focus.getMonth(), 1);
+      render(); cal.hidden = false; box.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); focusDay(); };
+    const close = f => { if (cal.hidden) return; cal.hidden = true; box.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); if (f) btn.focus(); };
+    function pick(isoStr){ input.value = isoStr; const d = new Date(isoStr + 'T00:00');
+      val.textContent = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' }); val.classList.remove('is-empty'); close(true); }
+    btn.addEventListener('click', () => cal.hidden ? open() : close(true));
+    btn.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { e.preventDefault(); open(); } });
+    cal.querySelectorAll('.ev-cal-nav').forEach(n => n.addEventListener('click', () => { dir = +n.dataset.step; view = new Date(view.getFullYear(), view.getMonth() + dir, 1);
+      focus = new Date(Math.max(view, today)); render(); }));
+    grid.addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) pick(b.dataset.iso); });
+    cal.addEventListener('keydown', e => {
+      const k = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+      if (k && e.target.closest('.ev-cal-grid')) { e.preventDefault(); move(k); }
+      else if (e.key === 'PageUp' || e.key === 'PageDown') { e.preventDefault(); const f = new Date(focus); f.setMonth(f.getMonth() + (e.key === 'PageDown' ? 1 : -1)); move(Math.round((f - focus) / 864e5)); }
+      else if (e.key === 'Escape') { e.preventDefault(); close(true); }
+    });
+    cal.querySelector('.ev-cal-clear').addEventListener('click', () => { input.value = ''; val.textContent = 'Pick a date'; val.classList.add('is-empty'); close(true); });
     document.addEventListener('pointerdown', e => { if (!box.contains(e.target)) close(false); });
   })();
   form.addEventListener('submit', async e => {

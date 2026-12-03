@@ -1134,3 +1134,30 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 .ev-sel-list li.is-active svg{stroke:#382219}
 .ev-sel-list li[aria-selected="true"] svg{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.ev-sel-list{animation:none}}
+/* custom date picker */
+.ev-date{position:relative}
+.ev-cal-ico{flex:none;width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}
+.ev-cal{position:absolute;z-index:20;right:-10px;top:calc(100% + 8px);width:min(312px,calc(100vw - 48px));padding:14px;background:#382219;color:#F5EBDD;border-radius:16px;
+  box-shadow:0 24px 44px -18px rgba(40,15,5,.6),0 2px 6px rgba(40,15,5,.2);transform-origin:100% 0;animation:ev-drop .28s var(--ease-out)}
+.ev-cal[hidden]{display:none}
+.ev-cal::before{content:"";position:absolute;top:-6px;right:24px;width:12px;height:12px;background:#382219;transform:rotate(45deg);border-radius:2px}
+.ev-cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ev-cal-title{font:600 1.05rem/1 "Oswald","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.ev-cal-nav{display:grid;place-items:center;width:36px;height:36px;border:1px solid rgba(245,235,221,.2);border-radius:50%;background:none;color:#F5EBDD;cursor:pointer;transition:background-color .2s,color .2s}
+.ev-cal-nav svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ev-cal-nav:disabled{opacity:.25;cursor:default}
+@media (hover:hover) and (pointer:fine){.ev-cal-nav:not(:disabled):hover{background:var(--brand);color:#382219;border-color:var(--brand)}}
+.ev-cal-week,.ev-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.ev-cal-week span{text-align:center;font:600 .66rem/2 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:rgba(245,235,221,.45)}
+.ev-cal-grid button{aspect-ratio:1;border:0;border-radius:50%;background:none;color:#F5EBDD;font:500 .9rem/1 var(--f-body);cursor:pointer;position:relative;transition:background-color .15s,color .15s}
+.ev-cal-grid button:disabled{color:rgba(245,235,221,.22);cursor:default}
+.ev-cal-grid button.is-today::after{content:"";position:absolute;left:50%;bottom:5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--brand)}
+.ev-cal-grid button:not(:disabled):is(:hover,:focus-visible){outline:none;background:rgba(245,235,221,.12)}
+.ev-cal-grid button.is-sel{background:var(--brand);color:#382219;font-weight:700}
+.ev-cal-grid button.is-sel::after{background:#382219}
+.ev-cal-foot{display:flex;align-items:center;gap:12px;margin-top:10px;padding-top:10px;border-top:1px dashed rgba(245,235,221,.18);font-size:.74rem;color:rgba(245,235,221,.55)}
+.ev-cal-clear{border:0;background:none;color:var(--brand);font:600 .78rem var(--f-body);cursor:pointer;padding:4px 0}
+@media (max-width:699px){.ev-cal{left:-10px;right:auto;transform-origin:0 0}.ev-cal::before{right:auto;left:24px}}
+@media (prefers-reduced-motion:reduce){.ev-cal{animation:none}}
+.ev-sel-btn svg.ev-cal-ico{width:18px;height:18px;stroke-width:1.6}
+.ev-date.is-open .ev-sel-btn svg.ev-cal-ico{transform:none;stroke:var(--brand)}
