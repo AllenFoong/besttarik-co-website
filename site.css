@@ -1152,7 +1152,7 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 .ev-cal-grid button{aspect-ratio:1;border:0;border-radius:50%;background:none;color:#F5EBDD;font:500 .9rem/1 var(--f-body);cursor:pointer;position:relative;transition:background-color .15s,color .15s}
 .ev-cal-grid button:disabled{color:rgba(245,235,221,.22);cursor:default}
 .ev-cal-grid button.is-today::after{content:"";position:absolute;left:50%;bottom:5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--brand)}
-.ev-cal-grid button:not(:disabled):is(:hover,:focus-visible){outline:none;background:rgba(245,235,221,.12)}
+.ev-cal-grid button:not(:disabled):not(.is-sel):is(:hover,:focus-visible){outline:none;background:rgba(252,140,39,.16);color:#FFB061;box-shadow:inset 0 0 0 1.5px var(--brand)}
 .ev-cal-grid button.is-sel{background:var(--brand);color:#382219;font-weight:700}
 .ev-cal-grid button.is-sel::after{background:#382219}
 .ev-cal-foot{display:flex;align-items:center;gap:12px;margin-top:10px;padding-top:10px;border-top:1px dashed rgba(245,235,221,.18);font-size:.74rem;color:rgba(245,235,221,.55)}
