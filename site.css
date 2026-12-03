@@ -1085,12 +1085,14 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
   background:linear-gradient(180deg,#4a2e22,#2a170f);box-shadow:0 14px 24px -12px rgba(30,12,4,.7),inset 0 1px 0 rgba(255,255,255,.12)}
 .ev-slot{position:absolute;left:8%;right:8%;bottom:7px;height:5px;border-radius:5px;background:#120804;box-shadow:inset 0 2px 3px #000}
 .ev-led{position:absolute;right:16px;top:9px;width:7px;height:7px;border-radius:50%;background:#7CFC9A;box-shadow:0 0 8px #7CFC9A}
-.ev-card.is-printing .ev-led{animation:ev-blink .25s steps(2) infinite}
+.ev-card.is-printing .ev-led{animation:ev-blink 1s ease-in-out infinite}
 .ev-card.is-sent .ev-led{animation:none}
-@keyframes ev-blink{50%{opacity:.2}}
+@keyframes ev-blink{50%{opacity:.25}}
 .ev-card.is-printing:not(.is-sent) .ev-stamp{visibility:hidden}
 .ev-card.is-printing.is-sent .ev-stamp{top:auto;bottom:-40px;right:-2%}
-.ev-receipt{position:relative;display:flex;justify-content:center;padding-top:2px}
+.ev-receipt{position:relative;display:flex;justify-content:center;padding-top:2px;overflow:hidden;padding-bottom:30px;margin-bottom:-30px}
+.ev-paper{will-change:transform}
+.ev-form{will-change:clip-path,transform}
 .ev-receipt[hidden]{display:none}
 .ev-paper{width:min(100%,380px);padding:34px 28px 40px;background:#FFFDF8;color:#2a1a10;font:500 .9rem/1.55 ui-monospace,"SFMono-Regular",Menlo,"Courier New",monospace;
   box-shadow:0 26px 40px -22px rgba(60,25,5,.6);
