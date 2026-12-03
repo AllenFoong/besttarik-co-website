@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Oswald:wght@400;600&family=Manrope:wght@400;500;600;700&family=Inter:wght@800&family=Source+Serif+4:opsz,wght@8..60,400&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="preload" as="image" href="a/hero-poster.jpg">
-<link rel="stylesheet" href="site.css?v=202612031715">
+<link rel="stylesheet" href="site.css?v=202612031720">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="mark" viewBox="0 0 26 34">
@@ -216,21 +216,42 @@
   </div>
 </section>
 
-<!-- 3c. Private events & partnerships: enquiry form that opens a prefilled WhatsApp chat (or an Instagram DM until a number is added) -->
+<!-- 3c. Private events & partnerships: "the pull comes to you" — rotating occasion line, line-art pull with a flowing stream, enquiry form as a ticket with a rotating stamp -->
 <section class="ev" id="events" aria-labelledby="ev-t">
   <div class="wrap ev-grid">
     <div class="ev-intro">
-      <div class="eyebrow">Private Events &amp; Partnerships</div>
-      <h2 class="ev-title" id="ev-t">Bring the pull <em>to you.</em></h2>
-      <p class="ev-lede">We pour at private events too. Planning a company gathering, a launch, a celebration, or a collaboration with your brand? Tell us a little about it and we will get back to you.</p>
-      <ul class="ev-list">
-        <li>Company events and office gatherings</li>
-        <li>Launches, markets and pop-ups</li>
-        <li>Weddings, birthdays and private parties</li>
-        <li>Brand and business collaborations</li>
-      </ul>
+      <div class="eyebrow ev-eyebrow">Private Events &amp; Partnerships</div>
+      <h2 class="ev-title" id="ev-t" aria-label="Bring the pull to your event">
+        <span class="ev-line"><span>Bring the pull</span></span>
+        <span class="ev-rot" aria-hidden="true">to your <span class="ev-words"><span>office.</span><span>launch.</span><span>wedding.</span><span>market.</span><span>brand.</span><span>office.</span></span></span>
+      </h2>
+      <p class="ev-lede">We pour at private events too. Company gatherings, launches, celebrations and brand collaborations: tell us a little about yours and we will get back to you.</p>
+      <svg class="ev-pull" viewBox="0 0 520 300" fill="none" aria-hidden="true">
+        <g class="ev-draw" stroke="#382219" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path pathLength="1" d="M300 40 h84 l-8 60 a10 10 0 0 1 -10 8 h-48 a10 10 0 0 1 -10 -8 z"/>
+          <path pathLength="1" d="M384 52 c20 0 20 32 -2 32"/>
+          <path pathLength="1" d="M300 48 l-22 -12"/>
+          <path pathLength="1" d="M60 214 h108 l-10 66 a10 10 0 0 1 -10 8 h-68 a10 10 0 0 1 -10 -8 z"/>
+          <path pathLength="1" d="M74 240 h80" opacity=".5"/>
+          <path pathLength="1" d="M30 296 h170"/>
+        </g>
+        <path class="ev-stream" d="M282 40 C210 60 150 120 118 212" stroke="#F5EBDD" stroke-width="7" stroke-linecap="round"/>
+        <path class="ev-stream ev-stream--hi" d="M282 40 C210 60 150 120 118 212" stroke="#FFF7EC" stroke-width="2.5" stroke-linecap="round"/>
+        <g class="ev-steam" stroke="#382219" stroke-width="2" stroke-linecap="round"><path d="M92 196 c-10 -12 10 -18 0 -32"/><path d="M114 192 c-10 -12 10 -18 0 -32"/><path d="M136 196 c-10 -12 10 -18 0 -32"/></g>
+      </svg>
     </div>
-    <form class="ev-form" id="evForm" novalidate>
+    <div class="ev-card">
+      <svg class="ev-stamp" viewBox="0 0 120 120" aria-hidden="true">
+        <defs><path id="evRing" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+        <g class="ev-stamp-ring"><text><textPath href="#evRing" textLength="272" lengthAdjust="spacing">BEST TARIK &amp; CO ✦ PRIVATE EVENTS ✦</textPath></text></g>
+        <circle cx="60" cy="60" r="31" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <g class="ev-stamp-cup" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M47 52h26l-3 20a4 4 0 0 1-4 3.4H54a4 4 0 0 1-4-3.4z"/><path d="M73 56c6 0 6 9-1 9"/><path d="M55 46c-2-3 2-4 0-7M61 46c-2-3 2-4 0-7M67 46c-2-3 2-4 0-7"/></g>
+        <path class="ev-stamp-tick" d="M48 61l8 8 16-17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <form class="ev-form" id="evForm" novalidate>
+      <div class="ev-stub" aria-hidden="true"><span>Event enquiry</span><span>No. 001</span></div>
+      <div class="ev-ticket-body">
+      <p class="ev-ticket-h">Tell us about your event</p>
       <div class="ev-row">
         <label class="ev-field"><span>Your name</span><input name="name" autocomplete="name" required></label>
         <label class="ev-field"><span>Company / brand</span><input name="company" autocomplete="organization"></label>
@@ -249,11 +270,13 @@
       </div>
       <label class="ev-field"><span>Tell us about it</span><textarea name="msg" rows="4" placeholder="What is the occasion, and what would you like from us?"></textarea></label>
       <div class="ev-send">
-        <button class="pill solid ev-btn" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>Send enquiry</button>
+        <button class="ev-btn" type="submit"><span>Send enquiry</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
         <p class="ev-note" id="evNote">Opens a chat with us with your details filled in.</p>
+      </div>
       </div>
       <p class="ph ev-ph">To add: WhatsApp number (or email) for event enquiries. Until then, the message opens our Instagram DMs.</p>
     </form>
+    </div>
   </div>
 </section>
 
@@ -442,6 +465,21 @@
   const WHATSAPP = '';  /* To add: number in international format without + or spaces, e.g. 60123456789 */
   const form = document.getElementById('evForm'), note = document.getElementById('evNote'); if (!form) return;
   if (WHATSAPP) { const ph = form.querySelector('.ev-ph'); if (ph) ph.remove(); }
+  /* section animations */
+  const g = window.gsap, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (g && window.ScrollTrigger && !reduce) {
+    g.timeline({ scrollTrigger: { trigger: '#events', start: 'top 72%' } })
+      .from('.ev-eyebrow', { y: 16, opacity: 0, duration: .6, ease: 'power3.out' })
+      .from('.ev-line > span', { yPercent: 110, duration: 1, ease: 'expo.out' }, .05)
+      .from('.ev-rot', { yPercent: 40, opacity: 0, duration: .9, ease: 'expo.out' }, .2)
+      .from('.ev-lede', { y: 20, opacity: 0, duration: .8, ease: 'power3.out' }, .35)
+      .fromTo('.ev-card', { y: 90, rotation: 5, opacity: 0 }, { y: 0, rotation: -1, opacity: 1, duration: 1.2, ease: 'expo.out' }, .25)
+      .from('.ev-stamp', { scale: 2.2, opacity: 0, rotation: -40, duration: .55, ease: 'back.out(2.2)' }, .95);
+    g.fromTo('.ev-draw path', { strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: 'none', stagger: .08,
+      scrollTrigger: { trigger: '.ev-pull', start: 'top 92%', end: 'center 55%', scrub: 1 } });
+    g.fromTo('.ev-stream', { strokeDasharray: '0 400' }, { strokeDasharray: '400 0', ease: 'none',
+      scrollTrigger: { trigger: '.ev-pull', start: 'top 70%', end: 'center 45%', scrub: 1 } });
+  }
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(form));
@@ -456,6 +494,7 @@
     if (f.where.trim()) lines.push('Location: ' + f.where.trim());
     if (f.msg.trim()) lines.push('', f.msg.trim());
     const text = lines.join('\n');
+    document.querySelector('.ev-card').classList.remove('is-sent'); void document.querySelector('.ev-card').offsetWidth; document.querySelector('.ev-card').classList.add('is-sent');
     if (WHATSAPP) { window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text), '_blank', 'noopener'); note.textContent = 'WhatsApp opened with your message. Just press send.'; return; }
     let copied = false; try { await navigator.clipboard.writeText(text); copied = true; } catch (_) {}
     window.open('https://ig.me/m/besttarik.co', '_blank', 'noopener');
