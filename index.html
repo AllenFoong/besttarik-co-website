@@ -901,14 +901,16 @@ function switchFlavor(f){
     const parentRect = p.parentElement.getBoundingClientRect();
       const hr = heroEl.getBoundingClientRect();
     const cx = hr.left + hr.width/2 - parentRect.left - p.offsetLeft - bW, cy = hr.top + hr.height/2 - parentRect.top - p.offsetTop - bH;
-    const a0 = parseFloat(p.dataset.angle) || 0, bx = parseFloat(p.dataset.baseX) || 0, by = parseFloat(p.dataset.baseY) || 0;
+    /* start from exactly where the piece is drawn now (base + pointer push + float), so nothing jumps */
+    const w = wobble(p, i, performance.now()*.001);
+    const a0 = (parseFloat(p.dataset.angle) || 0) + w.r, bx = (parseFloat(p.dataset.baseX) || 0) + (+p.dataset.rx || 0), by = (parseFloat(p.dataset.baseY) || 0) + (+p.dataset.ry || 0) + w.y;
     const nx = (Math.random()-.5)*80, ny = (Math.random()-.5)*80;
     gsap.set(p, {rotation:a0, x:bx, y:by});
     gsap.timeline()
       .to(p, {x:cx, y:cy, rotation:a0+45, scale:.1, opacity:0, duration:.5, ease:'power2.in', onComplete(){ p.src = pieceSrc(f.id, i); p.dataset.f = f.id; heroCenter.style.zIndex = 50; }})
       .to(p, {duration:.3})
       .to(p, {onStart(){ heroCenter.style.zIndex = 1; }, x:nx, y:ny, rotation:a0+90, scale:1, opacity:'', duration:.9, ease:'back.out(1.5)',
-        onComplete(){ p.dataset.angle = a0+90; p.dataset.baseX = nx; p.dataset.baseY = ny; p.dataset.rx = 0; p.dataset.ry = 0; gsap.set(p, {clearProps:'opacity'}); if (++done === allPieces.length){ isSwitching = false; nextAt = performance.now() + HOLD; } }});
+        onComplete(){ p.dataset.angle = a0+90; p.dataset.baseX = nx; p.dataset.baseY = ny; p.dataset.rx = 0; p.dataset.ry = 0; p.dataset.settle = performance.now(); gsap.set(p, {clearProps:'opacity'}); if (++done === allPieces.length){ isSwitching = false; nextAt = performance.now() + HOLD; } }});
   });
 }
 
@@ -917,6 +919,12 @@ const mouse = {x:0, y:0, px:-9999, py:-9999}, cm = {x:0, y:0};
 addEventListener('pointermove', e=>{ if (e.pointerType !== 'mouse') return; mouse.x = e.clientX/innerWidth - .5; mouse.y = e.clientY/innerHeight - .5; mouse.px = e.clientX; mouse.py = e.clientY; });
 document.addEventListener('pointerleave', ()=>{ mouse.px = mouse.py = -9999; });
 const DUR = [5,7,6,8,5.5,6.5,9,11,10];
+/* gentle float; after a flavour switch it fades back in over ~0.9 s instead of snapping on */
+function wobble(p, i, time){
+  const since = (performance.now() - (+p.dataset.settle || 0)) / 900, k = since >= 1 ? 1 : since * since * (3 - 2 * since);
+  const ph = (time + i*.7) * (Math.PI*2 / DUR[i % 9]);
+  return { y: Math.sin(ph)*15*k, r: Math.cos(ph)*6*k };
+}
 let running = true, heroOn = true;
 document.addEventListener('visibilitychange', ()=>{ running = !document.hidden; });
 new IntersectionObserver(es=>{ heroOn = es[0].isIntersecting; }).observe(heroEl);   // the stage rests while you read the story
@@ -947,8 +955,8 @@ function animate(){
       let rx = +p.dataset.rx, ry = +p.dataset.ry, angle = +p.dataset.angle;
       rx += (tx - rx)*.1; ry += (ty - ry)*.1; angle += .2*speed;
       p.dataset.rx = rx; p.dataset.ry = ry; p.dataset.angle = angle;
-      const ph = (time + i*.7) * (Math.PI*2 / DUR[i % 9]);
-      p.style.transform = `translate(${rx + +p.dataset.baseX}px, ${ry + +p.dataset.baseY + Math.sin(ph)*15}px) rotate(${angle + Math.cos(ph)*6}deg)`;
+      const w = wobble(p, i, time);
+      p.style.transform = `translate(${rx + +p.dataset.baseX}px, ${ry + +p.dataset.baseY + w.y}px) rotate(${angle + w.r}deg)`;
     });
   }
   leaves.forEach((l,i)=>{
