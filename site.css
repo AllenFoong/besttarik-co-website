@@ -1170,23 +1170,35 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 .ev-sel-val.is-empty{color:rgba(56,34,25,.4);font-weight:400}
 .ev-sel-btn,.ev-field :is(input,textarea){font:500 1.02rem/1.4 var(--f-body);padding:.45rem 0;min-height:42px}
 .ev-field{gap:8px}
-/* Find Us: weekly stops */
+/* Find Us: weekly stops (only the round arrow is a link) */
 .find-week{grid-column:1/-1}
 .wk{list-style:none;margin:.6rem 0 0;padding:0;display:grid}
-.wk-row a{display:grid;grid-template-columns:5.5rem minmax(0,1fr) 6rem 5.6rem 20px;align-items:center;gap:1rem;padding:1rem .2rem;border-bottom:1px solid rgba(245,235,221,.12);color:inherit;text-decoration:none;transition:background-color .25s ease,padding .3s var(--ease-out)}
-.wk-row:first-child a{border-top:1px solid rgba(245,235,221,.12)}
+.wk-line{display:grid;grid-template-columns:5.5rem minmax(0,1fr) 6rem 5.6rem 40px;align-items:center;gap:1rem;padding:.9rem .2rem;border-bottom:1px solid rgba(245,235,221,.12)}
+.wk-row:first-child .wk-line{border-top:1px solid rgba(245,235,221,.12)}
 .wk-day{font:600 .78rem/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:rgba(245,235,221,.6)}
-.wk-place{font:500 clamp(1.3rem,2.2vw,1.7rem)/1.15 var(--f-display);color:#F5EBDD}
+.wk-place{display:flex;align-items:center;font:500 clamp(1.3rem,2.2vw,1.7rem)/1.1 var(--f-display);color:#F5EBDD}
 .wk-time{font:500 .95rem/1 var(--f-body);color:rgba(245,235,221,.75)}
-.wk-tag{font:700 .62rem/1 var(--f-body);letter-spacing:.18em;text-transform:uppercase}
-.wk-tag{justify-self:start}
+.wk-tag{justify-self:start;font:700 .62rem/1 var(--f-body);letter-spacing:.18em;text-transform:uppercase}
 .wk-tag:empty{visibility:hidden}
-.wk-go{width:18px;height:18px;color:rgba(245,235,221,.45);transition:transform .3s var(--ease-out),color .2s}
+.wk-go{display:grid;place-items:center;width:40px;height:40px;border:1px solid rgba(245,235,221,.22);border-radius:50%;color:rgba(245,235,221,.8);transition:background-color .25s,color .25s,border-color .25s,transform .2s var(--ease-out)}
+.wk-go svg{width:16px;height:16px;transition:transform .3s var(--ease-out)}
+.wk-go:active{transform:scale(.94)}
+.wk-go:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.wk-go:hover{background:var(--brand);border-color:var(--brand);color:#382219}.wk-go:hover svg{transform:translate(1px,-1px)}}
 .wk-row.is-now .wk-day,.wk-row.is-now .wk-time{color:var(--brand)}
-.wk-row.is-now .wk-tag{padding:.45em .8em;border-radius:99px;background:var(--brand);color:#382219}
-.wk-row.is-now .wk-place::before{content:"";display:inline-block;width:8px;height:8px;margin-right:.55em;border-radius:50%;background:var(--brand);vertical-align:.2em;box-shadow:0 0 0 0 rgba(252,140,39,.6);animation:wk-pulse 1.8s ease-out infinite}
+.wk-row.is-now .wk-tag{padding:.5em .85em;border-radius:99px;background:var(--brand);color:#382219}
+.wk-row.is-now .wk-go{border-color:var(--brand);color:var(--brand)}
+.wk-row.is-now .wk-place::before{content:"";flex:none;width:8px;height:8px;margin-right:.55em;border-radius:50%;background:var(--brand);box-shadow:0 0 0 0 rgba(252,140,39,.6);animation:wk-pulse 1.8s ease-out infinite}
 @keyframes wk-pulse{to{box-shadow:0 0 0 10px rgba(252,140,39,0)}}
-@media (hover:hover) and (pointer:fine){.wk-row a:hover{background:rgba(245,235,221,.05);padding-left:.8rem}.wk-row a:hover .wk-go{color:var(--brand);transform:translate(2px,-2px)}}
 .wk-note{display:block;margin-top:.9rem;font:400 .86rem/1.5 var(--f-body);color:rgba(245,235,221,.55)}
-@media (max-width:600px){.wk-tag:empty{display:none}.wk-row a{grid-template-columns:4.6rem minmax(0,1fr) auto 18px;row-gap:.35rem;column-gap:.7rem}.wk-place{grid-column:2;grid-row:1}.wk-time{grid-column:2;grid-row:2}.wk-tag{grid-column:3;grid-row:1;justify-self:end}.wk-go{grid-column:4;grid-row:1}}
+/* phones: day, place, tag and arrow centred on one line; time below the place */
+@media (max-width:600px){
+  .wk-line{grid-template-columns:4.4rem minmax(0,1fr) auto 40px;column-gap:.7rem;row-gap:.3rem}
+  .wk-day{grid-column:1;grid-row:1;align-self:center}
+  .wk-place{grid-column:2;grid-row:1}
+  .wk-tag{grid-column:3;grid-row:1;align-self:center}
+  .wk-tag:empty{display:none}
+  .wk-go{grid-column:4;grid-row:1;align-self:center}
+  .wk-time{grid-column:2;grid-row:2}
+}
 @media (prefers-reduced-motion:reduce){.wk-row.is-now .wk-place::before{animation:none}}
