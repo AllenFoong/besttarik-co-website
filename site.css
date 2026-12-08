@@ -1052,7 +1052,7 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 .ev-field :is(input,select,textarea){width:100%;min-height:42px;padding:.45rem 0;border:0;border-bottom:1.5px solid rgba(56,34,25,.22);border-radius:0;background:transparent;color:var(--ink);font:500 1.02rem/1.4 var(--f-body);
   background-image:linear-gradient(var(--brand),var(--brand));background-size:0 2px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .45s var(--ease-out),border-color .2s}
 .ev-field select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(var(--brand),var(--brand)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23382219' stroke-width='1.6'/%3E%3C/svg%3E");background-size:0 2px,12px 8px;background-position:0 100%,right 4px center}
-.ev-field textarea{resize:vertical;min-height:84px}
+.ev-field textarea{resize:none;min-height:42px;overflow:hidden;display:block}
 .ev-field :is(input,select,textarea):focus{outline:none;background-size:100% 2px}
 .ev-field select:focus{background-size:100% 2px,12px 8px}
 .ev-field.is-bad :is(input,select){border-bottom-color:#B91C1C}

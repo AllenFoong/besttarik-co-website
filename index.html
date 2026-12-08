@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Oswald:wght@400;600&family=Manrope:wght@400;500;600;700&family=Inter:wght@800&family=Source+Serif+4:opsz,wght@8..60,400&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="preload" as="image" href="a/hero-poster.jpg">
-<link rel="stylesheet" href="site.css?v=202612081626">
+<link rel="stylesheet" href="site.css?v=202612081631">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="mark" viewBox="0 0 26 34">
@@ -315,7 +315,7 @@
         <label class="ev-field"><span>Number of guests</span><input name="guests" inputmode="numeric" placeholder="e.g. 80"></label>
         <label class="ev-field"><span>Location</span><input name="where" placeholder="e.g. Johor Bahru"></label>
       </div>
-      <label class="ev-field"><span>Tell us about it</span><textarea name="msg" rows="4" placeholder="What is the occasion, and what would you like from us?"></textarea></label>
+      <label class="ev-field"><span>Tell us about it</span><textarea name="msg" rows="1" placeholder="What is the occasion, and what would you like from us?"></textarea></label>
       <div class="ev-send">
         <button class="ev-btn" type="submit"><span>Send enquiry</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
         <p class="ev-note" id="evNote">Opens a chat with us with your details filled in.</p>
@@ -650,6 +650,10 @@
     cal.querySelector('.ev-cal-clear').addEventListener('click', () => { input.value = ''; val.textContent = 'Pick a date'; val.classList.add('is-empty'); close(true); });
     document.addEventListener('pointerdown', e => { if (!box.contains(e.target)) close(false); });
   })();
+  /* message box: one line like the other fields, grows as people type */
+  const msg = form.querySelector('textarea[name="msg"]');
+  const grow = () => { msg.style.height = 'auto'; msg.style.height = msg.scrollHeight + 'px'; };
+  msg.addEventListener('input', grow);
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(form));
