@@ -1164,3 +1164,9 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 .ev-splash circle{animation:ev-pop 1.4s ease-in-out infinite}.ev-splash circle:nth-child(2){animation-delay:.35s}.ev-splash circle:nth-child(3){animation-delay:.7s}.ev-splash circle:nth-child(4){animation-delay:1.05s}
 @keyframes ev-pop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){.ev-splash circle{animation:none}}
+/* form legibility: stronger labels, one placeholder style for every field */
+.ev-field>span{font:700 .72rem/1 var(--f-body);letter-spacing:.18em;color:var(--ink)}
+.ev-field :is(input,textarea)::placeholder{color:rgba(56,34,25,.4);font-weight:400;opacity:1}
+.ev-sel-val.is-empty{color:rgba(56,34,25,.4);font-weight:400}
+.ev-sel-btn,.ev-field :is(input,textarea){font:500 1.02rem/1.4 var(--f-body);padding:.45rem 0;min-height:42px}
+.ev-field{gap:8px}
