@@ -1037,9 +1037,9 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 .ev-title{margin-top:1rem;line-height:.9}
 .ev-line{display:block;overflow:hidden;padding-bottom:.04em}
 .ev-line>span{display:block;font:600 clamp(3.2rem,12vw,6.2rem)/.9 "Oswald","Bebas Neue","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.005em;color:var(--ink)}
-.ev-rot{display:flex;align-items:baseline;gap:.25em;margin-top:.1em;white-space:nowrap;font:400 clamp(2.4rem,8.6vw,4.6rem)/1 "Instrument Serif","Cormorant Garamond",Georgia,serif;font-style:italic;color:#FFF4E6}
-.ev-words{position:relative;display:inline-block;height:1.08em;overflow:hidden;vertical-align:bottom}
-.ev-words>span{display:block;line-height:1.08;animation:ev-roll 12s cubic-bezier(.7,0,.2,1) infinite}
+.ev-rot{display:flex;align-items:flex-start;gap:.25em;margin-top:.1em;white-space:nowrap;font:400 clamp(2.4rem,8.6vw,4.6rem)/1 "Instrument Serif","Cormorant Garamond",Georgia,serif;font-style:italic;color:#FFF4E6}
+.ev-words{position:relative;display:inline-block;height:1.4em;margin:-.04em 0 -.36em;overflow:hidden;vertical-align:bottom}
+.ev-words>span{display:block;height:1.4em;line-height:1.08;padding-right:.08em;animation:ev-roll 12s cubic-bezier(.7,0,.2,1) infinite}
 @keyframes ev-roll{0%,16%{transform:translateY(0)}20%,36%{transform:translateY(-100%)}40%,56%{transform:translateY(-200%)}60%,76%{transform:translateY(-300%)}80%,96%{transform:translateY(-400%)}100%{transform:translateY(-500%)}}
 .ev-lede{margin-top:1.4rem;max-width:42ch;font-size:1.08rem;line-height:1.7;color:rgba(56,34,25,.86)}
 /* the pull */
