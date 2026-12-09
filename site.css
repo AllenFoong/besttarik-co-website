@@ -814,6 +814,23 @@ button{font:inherit;color:inherit}
 .v1stage .carousel{order:2}
 }
 @media (max-width:860px){.v1stage .side-title.drink-name{display:flex;align-self:center;align-items:center;text-align:center;font-size:clamp(2rem,9vw,2.8rem);margin:.25rem 0 2.2rem}}
+/* phones (9 Dec): same info as desktop. Top: FIVE / WAYS (Oswald, like desktop) beside the description; middle: cup; bottom: Johor Bahru badge left, flavour name right */
+@media (max-width:860px){
+.v1stage .hero-content{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:1rem;padding:1.3rem 0 5.6rem}
+.v1stage .hero-left,.v1stage .hero-right{display:contents}
+.v1stage .v1-eyebrow{display:none}
+.v1stage .main-title{display:block;grid-column:1;grid-row:1;align-self:end;margin:0;position:relative;z-index:100;font-family:"Oswald","Bebas Neue","Arial Narrow",sans-serif;font-style:normal;font-weight:600;text-transform:uppercase;letter-spacing:.005em;line-height:.9;font-size:clamp(2.9rem,14vw,3.6rem);color:var(--text)}
+.v1stage .main-title .soft{color:var(--accent)}
+.v1stage .description{display:block;grid-column:2;grid-row:1;align-self:end;margin:0;padding:0 0 .2rem .9rem;border-left:1px solid rgba(43,29,19,.18);max-width:none;font-size:clamp(.78rem,3.3vw,.86rem);line-height:1.5;position:relative;z-index:100}
+.v1stage .description br{display:none}
+.v1stage .carousel{grid-column:1/-1;grid-row:2}
+.v1stage .badge{display:flex;grid-column:1/-1;grid-row:3;justify-self:start;align-self:end;margin:0 0 .15rem;gap:.65rem;position:relative;z-index:106}
+.v1stage .badge-icon{width:40px;height:40px;border-radius:11px;flex:none}
+.v1stage .badge-icon svg{width:17px;height:22px}
+.v1stage .badge-title{font-size:.62rem}
+.v1stage .badge-sub{font-size:.76rem;line-height:1.25;max-width:8.5em}
+.v1stage .hero-content .side-title.drink-name{display:flex;order:0;grid-column:1/-1;grid-row:3;justify-self:end;align-self:end;align-items:flex-end;text-align:right;margin:0;font-size:clamp(2rem,9.2vw,2.7rem);line-height:.92;max-width:64%;z-index:106}
+}
 
 /* ---------- milestones page ---------- */
 .team-row{align-items:start}
@@ -1006,10 +1023,6 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
   .loops--ribbons .curved-loop-svg{width:300vw}
   .loops--ribbons #loopA{top:134px;transform:rotate(-4deg)}
   .loops--ribbons #loopB{top:134px;transform:rotate(4deg)}
-}
-/* phones: flavour name centred in the empty space under the cup (eyebrow stays top-left) */
-@media (max-width:860px){
-  .v1stage .hero-content .side-title.drink-name{position:absolute;left:0;right:0;bottom:calc(16% + env(safe-area-inset-bottom,0px));margin:0;align-self:auto;align-items:center;text-align:center;font-size:clamp(2.4rem,11vw,3.2rem);z-index:6;pointer-events:none}
 }
 
 /* ---------- Private events & partnerships (#events): orange poster, the pull, a ticket ---------- */
