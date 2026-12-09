@@ -819,11 +819,12 @@ button{font:inherit;color:inherit}
 .v1stage .hero-content{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:1rem;padding:1.3rem 0 5.6rem}
 .v1stage .hero-left,.v1stage .hero-right{display:contents}
 .v1stage .v1-eyebrow{display:none}
-.v1stage .main-title{display:block;grid-column:1;grid-row:1;align-self:end;margin:0;position:relative;z-index:100;font-family:"Oswald","Bebas Neue","Arial Narrow",sans-serif;font-style:normal;font-weight:600;text-transform:uppercase;letter-spacing:.005em;line-height:.9;font-size:clamp(2.9rem,14vw,3.6rem);color:var(--text)}
+.v1stage .main-title{display:block;grid-column:1;grid-row:1;align-self:start;margin:0;position:relative;z-index:100;font-family:"Oswald","Bebas Neue","Arial Narrow",sans-serif;font-style:normal;font-weight:600;text-transform:uppercase;letter-spacing:.005em;line-height:.9;font-size:clamp(2.9rem,14vw,3.6rem);color:var(--text)}
 .v1stage .main-title .soft{color:var(--accent)}
-.v1stage .description{display:block;grid-column:2;grid-row:1;align-self:end;margin:0;padding:0 0 .2rem .9rem;border-left:1px solid rgba(43,29,19,.18);max-width:none;font-size:clamp(.78rem,3.3vw,.86rem);line-height:1.5;position:relative;z-index:100}
+.v1stage .description{display:block;grid-column:2;grid-row:1;align-self:stretch;margin:0;padding:0 0 0 .9rem;border-left:1px solid rgba(43,29,19,.18);max-width:none;font-size:clamp(.78rem,3.3vw,.86rem);line-height:1.5;position:relative;z-index:100}
 .v1stage .description br{display:none}
 .v1stage .carousel{grid-column:1/-1;grid-row:2}
+.v1stage .hero-center{top:8%;bottom:-8%}
 .v1stage .badge{display:flex;grid-column:1/-1;grid-row:3;justify-self:start;align-self:end;margin:0 0 .15rem;gap:.65rem;position:relative;z-index:106}
 .v1stage .badge-icon{width:40px;height:40px;border-radius:11px;flex:none}
 .v1stage .badge-icon svg{width:17px;height:22px}
