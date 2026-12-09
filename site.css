@@ -1197,7 +1197,7 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 .wk-tag:empty{visibility:hidden}
 .wk-go{width:18px;height:18px;color:rgba(245,235,221,.45);transition:transform .3s var(--ease-out),color .2s}
 .wk-row.is-now .wk-day,.wk-row.is-now .wk-time{color:var(--brand)}
-.wk-row.is-now .wk-tag{padding:.62em .62em .28em .8em;border-radius:99px;background:var(--brand);color:#382219}
+.wk-row.is-now .wk-tag{padding:.62em .62em .62em .8em;text-box:trim-both cap alphabetic;border-radius:99px;background:var(--brand);color:#382219}
 .wk-row.is-now .wk-place::before{content:"";display:inline-block;width:8px;height:8px;margin-right:.55em;border-radius:50%;background:var(--brand);vertical-align:.2em;box-shadow:0 0 0 0 rgba(252,140,39,.6);animation:wk-pulse 1.8s ease-out infinite}
 @keyframes wk-pulse{to{box-shadow:0 0 0 10px rgba(252,140,39,0)}}
 .wk-link{display:grid;place-items:center;width:40px;height:40px;margin:-11px;border-radius:50%;color:inherit;-webkit-tap-highlight-color:transparent}
