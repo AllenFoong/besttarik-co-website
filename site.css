@@ -1561,16 +1561,10 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 .lg-s{fill:none;stroke:var(--pch);stroke-width:9;stroke-linecap:butt;stroke-dasharray:160;stroke-dashoffset:160;animation:lg-draw .9s cubic-bezier(.65,0,.35,1) forwards}
 .lg-s.s1,.lg-s.s2{animation-delay:.15s}.lg-s.s3,.lg-s.s4{animation-delay:.35s}
 .lg-s.s1,.lg-s.s2{stroke-dashoffset:-160}
-.lg-b{fill:#FC8C27;transform-box:fill-box;transform:scaleY(0);animation:lg-fill .8s cubic-bezier(.22,1,.36,1) forwards}
-.lg-b.b2{transform-origin:50% 100%;animation-delay:.9s}
-.lg-b.b1{transform-origin:50% 0;animation-delay:1.1s}
-.lg-l{font:400 76px "Manrope",sans-serif;fill:var(--pch);text-anchor:middle;opacity:0;animation:lg-letter .7s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(1.3s + var(--i) * .07s)}
-.lg-co{font:700 26px "Manrope",sans-serif;letter-spacing:.32em;fill:var(--pch);opacity:0;animation:lg-co .6s ease forwards 2.05s}
+.lg-b{fill:#FC8C27}
+.lg-l{font:400 76px "Manrope",sans-serif;fill:var(--pch);text-anchor:middle;opacity:0;animation:lg-letter .7s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(1.6s + var(--i) * .07s)}
+.lg-co{font:700 26px "Manrope",sans-serif;letter-spacing:.32em;fill:var(--pch);opacity:0;animation:lg-co .6s ease forwards 2.6s}
 @keyframes lg-draw{to{stroke-dashoffset:0}}
-@keyframes lg-fill{to{transform:scaleY(1)}}
 @keyframes lg-letter{from{opacity:0;transform:translateY(26px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 @keyframes lg-co{to{opacity:.85}}
-/* after the build, the orange blocks "breathe" a little, like tea settling */
-.ab-logo .lg-b.b1{animation:lg-fill .8s cubic-bezier(.22,1,.36,1) 1.1s forwards,lg-settle 3.6s ease-in-out 2.6s infinite}
-@keyframes lg-settle{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.86)}}
-@media (prefers-reduced-motion:reduce){.lg-s,.lg-b,.lg-l,.lg-co,.ab-logo .lg-b.b1{animation:none;stroke-dashoffset:0;transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.lg-s,.lg-l,.lg-co{animation:none;stroke-dashoffset:0;transform:none;opacity:1}}
