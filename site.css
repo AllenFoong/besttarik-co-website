@@ -1548,3 +1548,8 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
   .ab-card:nth-child(4){--cx:14%;top:calc(110px + 70px)}
 }
 .ab-values{overflow-x:clip}
+/* values cards: four different colours (11 Dec) */
+.ab-card:nth-child(1){background:#4A2E22;color:var(--pch)}
+.ab-card:nth-child(2){background:#EBC9AE;color:var(--tea)}
+.ab-card:nth-child(3){background:var(--brand);color:var(--tea)}
+.ab-card:nth-child(4){background:var(--cream);color:var(--tea)}
