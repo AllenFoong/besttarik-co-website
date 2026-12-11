@@ -1532,3 +1532,19 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 
 .ab .ab-or{background:var(--cream);color:var(--tea)}
 .ab .ab-or .b2-o{color:var(--tea)}
+
+/* values cards scattered left / centre / right like Delta (11 Dec); no darkening */
+.ab-card{--cx:0%;--rot:0deg;rotate:var(--rot);margin-left:var(--cx)}
+.ab-card:nth-child(1){--rot:1.2deg}
+.ab-card:nth-child(2){--rot:-2.4deg;--cx:-3%}
+.ab-card:nth-child(3){--rot:1.8deg;--cx:3%}
+.ab-card:nth-child(4){--rot:-1.4deg;--cx:-3%}
+@media (min-width:900px){
+  .ab-stack{width:min(100% - 80px,1240px)}
+  .ab-card{width:min(44%,560px);margin-bottom:22vh}
+  .ab-card:nth-child(1){--cx:28%}
+  .ab-card:nth-child(2){--cx:0%;top:calc(110px + 40px)}
+  .ab-card:nth-child(3){--cx:56%;top:calc(110px + 120px)}
+  .ab-card:nth-child(4){--cx:14%;top:calc(110px + 70px)}
+}
+.ab-values{overflow-x:clip}
