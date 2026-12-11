@@ -1529,3 +1529,11 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 .ab-rec-t{max-width:44ch;margin:1.4rem 0 2rem;color:rgba(242,212,190,.8)}
 .ab ~ * .mfoot,.ab .mfoot{background:var(--esp)}
 .ab-static .ab-fl{opacity:.9}
+
+/* map image (11 Dec): user's line-art Johor map, recoloured to our orange, with pulsing rings on the pins */
+.ab-map{margin-inline:calc(50% - 50vw);overflow:hidden}
+.ab-map-in{position:relative}
+.ab-map img{display:block;width:100%;height:auto}
+.ab-ping{position:absolute;left:var(--px);top:var(--py);width:2.4%;aspect-ratio:1;min-width:14px;translate:-50% -50%;border-radius:50%;border:2px solid #8E1A12;animation:wk-pulse 2s ease-out infinite}
+.ab-map figcaption{flex-wrap:wrap;gap:.6rem 1.6rem;margin-top:1rem;padding-inline:var(--gutter-l) var(--gutter-r)}
+@media (max-width:899px){.ab-map-in{width:200%;margin-left:-74%}}
