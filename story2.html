@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Oswald:wght@400;600&family=Manrope:wght@400;500;600;700&family=Inter:wght@800&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
-<link rel="stylesheet" href="site.css?v=202612111110">
+<link rel="stylesheet" href="site.css?v=202612111117">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="mark" viewBox="0 0 26 34">
@@ -39,8 +39,6 @@
   <a href="story2.html" aria-current="page"><span>03</span>Our Story 2</a>
   <a href="index.html#highlights"><span>04</span>Highlights</a>
   <a href="index.html#events"><span>05</span>Private Events</a>
-  <a href="index.html#find"><span>06</span>Find Us</a>
-  <a href="milestone.html"><span>07</span>Milestones</a>
   <p>Johor Bahru &middot; @besttarik.co</p>
 </nav>
 
@@ -139,37 +137,45 @@
   </div>
 </section>
 
-<!-- 4. setups carousel (tea-brown) -->
-<section class="b2-sec b2-dark" aria-labelledby="b2-s">
-  <div class="wrap">
-    <div class="b2-s-head">
-      <h2 class="b2-h2 display" id="b2-s">Setups for <em>every occasion.</em></h2>
-      <p>One cart, one table and the pull. Tell us about the day and we work out the setup with you.</p>
-    </div>
-    <div class="b2-tabs dark" role="tablist" aria-label="Occasions" id="occTabs">
-      <button role="tab" aria-selected="true">Office</button>
-      <button role="tab" aria-selected="false">Launch</button>
-      <button role="tab" aria-selected="false">Wedding</button>
-      <button role="tab" aria-selected="false">Market</button>
-      <button role="tab" aria-selected="false">Brand</button>
-    </div>
-    <div class="b2-car" id="occCar">
-      <div class="b2-car-track">
-        <article class="b2-slide"><div class="ph"><img src="a/photo-booth-pelangi-day.webp" alt="The Best Tarik stall set up by day" width="1280" height="2330" loading="lazy" style="object-position:50% 62%"></div><div class="b2-slide-t"><span>01</span><h3>Office days</h3><p>A teh tarik break for the whole team, pulled on site.</p></div></article>
-        <article class="b2-slide"><div class="ph"><img src="a/photo-pour-2.webp" alt="An iced Best Tarik cup with a dome lid" width="1280" height="2208" loading="lazy" style="object-position:50% 45%"></div><div class="b2-slide-t"><span>02</span><h3>Launches</h3><p>Something to pour while people arrive and look around.</p></div></article>
-        <article class="b2-slide"><div class="ph"><img src="a/photo-pour-1.webp" alt="Teh tarik poured into a Best Tarik cup" width="1280" height="2208" loading="lazy" style="object-position:50% 40%"></div><div class="b2-slide-t"><span>03</span><h3>Weddings</h3><p>A drink and a dessert in one cup, a familiar taste for every guest.</p></div></article>
-        <article class="b2-slide"><div class="ph"><img src="a/photo-booth-pelangi-night.webp" alt="The Best Tarik stall lit up at night" width="1280" height="1782" loading="lazy" style="object-position:50% 62%"></div><div class="b2-slide-t"><span>04</span><h3>Markets</h3><p>Our home ground. A cart, a table and the light-box logo.</p></div></article>
-        <article class="b2-slide"><div class="ph"><img src="a/photo-booth-night-trunk.webp" alt="The car-boot pop-up at night" width="1280" height="1539" loading="lazy" style="object-position:50% 55%"></div><div class="b2-slide-t"><span>05</span><h3>Brand events</h3><p>Cups for a collaboration, an activation or a pop-up with your brand.</p></div></article>
-      </div>
-      <div class="b2-car-ctl">
-        <p class="b2-count" aria-live="polite"><b id="occNow">01</b> / 05</p>
-        <div class="b2-car-bar"><i id="occBar"></i></div>
-        <button type="button" id="occPrev" aria-label="Previous setup"><svg aria-hidden="true" style="transform:scaleX(-1)"><use href="#arr"/></svg></button>
-        <button type="button" id="occNext" aria-label="Next setup"><svg aria-hidden="true"><use href="#arr"/></svg></button>
-      </div>
-    </div>
-    <p class="b2-todo dark">To add: package details and pricing.</p>
+<!-- 4. setups: pinned scroll showcase (Delta "Professional machines" style) -->
+<section class="b2-dark b2-setups" aria-labelledby="b2-s">
+  <div class="wrap b2-s-head">
+    <h2 class="b2-h2 display" id="b2-s">Setups for <em>every occasion.</em></h2>
+    <p>One cart, one table and the pull. Tell us about the day and we work out the setup with you.</p>
   </div>
+  <div class="b2-pin" id="pin" style="--n:5">
+    <div class="b2-pin-stage">
+      <video class="b2-pin-bg" src="a/hero-16x9.mp4" muted loop playsinline preload="none" poster="a/hero-poster.jpg" aria-hidden="true"></video>
+      <div class="b2-pin-panel">
+        <div class="b2-pin-top">
+          <ol class="b2-pin-list" aria-label="Setups">
+          <li><button type="button" data-k="0"><span>01</span>Office days</button></li>
+          <li><button type="button" data-k="1"><span>02</span>Launches</button></li>
+          <li><button type="button" data-k="2"><span>03</span>Weddings</button></li>
+          <li><button type="button" data-k="3"><span>04</span>Markets</button></li>
+          <li><button type="button" data-k="4"><span>05</span>Brand events</button></li>
+          </ol>
+          <p class="b2-pin-num" aria-hidden="true"><span id="pinNum">01</span></p>
+        </div>
+        <div class="b2-pin-bar"><i id="pinBar"></i></div>
+        <div class="b2-pin-texts" aria-live="polite">
+          <div class="b2-pin-txt" data-k="0"><div class="b2-pin-tags"><span>Company events</span><span>Team breaks</span></div><h3>Office days</h3><p>A teh tarik break for the whole team, pulled on site.</p></div>
+          <div class="b2-pin-txt" data-k="1"><div class="b2-pin-tags"><span>Product launches</span><span>Openings</span></div><h3>Launches</h3><p>Something to pour while people arrive and look around.</p></div>
+          <div class="b2-pin-txt" data-k="2"><div class="b2-pin-tags"><span>Weddings</span></div><h3>Weddings</h3><p>A drink and a dessert in one cup, a familiar taste for every guest.</p></div>
+          <div class="b2-pin-txt" data-k="3"><div class="b2-pin-tags"><span>Markets</span><span>Pop-ups</span></div><h3>Markets</h3><p>Our home ground. A cart, a table and the light-box logo.</p></div>
+          <div class="b2-pin-txt" data-k="4"><div class="b2-pin-tags"><span>Brand activations</span><span>Collaborations</span></div><h3>Brand events</h3><p>Cups for a collaboration, an activation or a pop-up with your brand.</p></div>
+        </div>
+      </div>
+      <div class="b2-pin-photos">
+        <figure class="b2-pin-ph" data-k="0"><img src="a/photo-booth-pelangi-day.webp" alt="The Best Tarik stall set up by day" width="1280" height="2330" loading="lazy" style="object-position:50% 62%"></figure>
+        <figure class="b2-pin-ph" data-k="1"><img src="a/photo-pour-2.webp" alt="An iced Best Tarik cup with a dome lid" width="1280" height="2208" loading="lazy" style="object-position:50% 45%"></figure>
+        <figure class="b2-pin-ph" data-k="2"><img src="a/photo-pour-1.webp" alt="Teh tarik poured into a Best Tarik cup" width="1280" height="2208" loading="lazy" style="object-position:50% 40%"></figure>
+        <figure class="b2-pin-ph" data-k="3"><img src="a/photo-booth-pelangi-night.webp" alt="The Best Tarik stall lit up at night" width="1280" height="1782" loading="lazy" style="object-position:50% 62%"></figure>
+        <figure class="b2-pin-ph" data-k="4"><img src="a/photo-booth-night-trunk.webp" alt="The car-boot pop-up at night" width="1280" height="1539" loading="lazy" style="object-position:50% 55%"></figure>
+      </div>
+    </div>
+  </div>
+  <div class="wrap"><p class="b2-todo dark">To add: package details and pricing.</p></div>
 </section>
 
 <!-- 5. partners -->
@@ -259,29 +265,32 @@
   }));
 })();
 
-/* setups carousel: tabs + numbered slides + arrows + swipe + autoplay */
+/* setups: pinned, scroll-driven showcase */
 (function(){
-  const car = document.getElementById('occCar'), track = car.querySelector('.b2-car-track'), slides = [...track.children],
-        tabs = [...document.querySelectorAll('#occTabs button')], now = document.getElementById('occNow'), bar = document.getElementById('occBar');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, N = slides.length, DUR = 6000;
-  let i = 0, timer = null, t0 = 0, raf = 0, paused = false;
-  function go(k, user){
-    i = (k + N) % N;
-    track.style.transform = `translateX(${-i * 100}%)`;
-    slides.forEach((s,n)=>{ s.classList.toggle('on', n === i); s.setAttribute('aria-hidden', n !== i); });
-    tabs.forEach((b,n)=>b.setAttribute('aria-selected', n === i));
-    now.textContent = String(i + 1).padStart(2, '0');
-    t0 = performance.now(); if (user) paused = false;
+  const pin = document.getElementById('pin'); if (!pin) return;
+  const N = +getComputedStyle(pin).getPropertyValue('--n') || 5;
+  const btns = [...pin.querySelectorAll('.b2-pin-list button')], photos = [...pin.querySelectorAll('.b2-pin-ph')], texts = [...pin.querySelectorAll('.b2-pin-txt')];
+  const num = document.getElementById('pinNum'), bar = document.getElementById('pinBar'), vid = pin.querySelector('video');
+  let cur = -1;
+  function set(k){
+    if (k === cur) return; const dir = k > cur ? 1 : -1; cur = k;
+    btns.forEach((b,i)=>b.classList.toggle('on', i === k));
+    photos.forEach((p,i)=>{ p.classList.toggle('on', i === k); p.classList.toggle('past', i < k); });
+    texts.forEach((t,i)=>{ t.classList.toggle('on', i === k); t.setAttribute('aria-hidden', i !== k); });
+    num.classList.remove('in'); void num.offsetWidth; num.textContent = String(k + 1).padStart(2, '0'); num.style.setProperty('--dir', dir); num.classList.add('in');
   }
-  function tick(t){ if (!paused && !reduce){ const p = Math.min(1, (t - t0) / DUR); bar.style.transform = `scaleX(${p})`; if (p >= 1) go(i + 1); } raf = requestAnimationFrame(tick); }
-  tabs.forEach((b,n)=>b.addEventListener('click', ()=>go(n, true)));
-  document.getElementById('occPrev').addEventListener('click', ()=>go(i - 1, true));
-  document.getElementById('occNext').addEventListener('click', ()=>go(i + 1, true));
-  let sx = null; track.addEventListener('pointerdown', e=>{ sx = e.clientX; });
-  addEventListener('pointerup', e=>{ if (sx === null) return; const d = e.clientX - sx; sx = null; if (Math.abs(d) > 40) go(i + (d < 0 ? 1 : -1), true); });
-  car.addEventListener('mouseenter', ()=>{ paused = true; }); car.addEventListener('mouseleave', ()=>{ paused = false; t0 = performance.now(); });
-  new IntersectionObserver(es=>es.forEach(e=>{ if (e.isIntersecting){ t0 = performance.now(); if (!raf) raf = requestAnimationFrame(tick); } else { cancelAnimationFrame(raf); raf = 0; } }), {threshold:.3}).observe(car);
-  go(0);
+  function onScroll(){
+    const r = pin.getBoundingClientRect(), span = pin.offsetHeight - innerHeight;
+    const p = Math.min(1, Math.max(0, -r.top / span));
+    bar.style.transform = `scaleX(${(Math.min(N - 1e-6, p * N) + 1) / N})`;
+    set(Math.min(N - 1, Math.floor(p * N)));
+  }
+  btns.forEach((b,i)=>b.addEventListener('click', ()=>{
+    const span = pin.offsetHeight - innerHeight, y = pin.getBoundingClientRect().top + scrollY + span * (i + .5) / N;
+    window.__lenis ? window.__lenis.scrollTo(y) : scrollTo({top:y, behavior:'smooth'});
+  }));
+  addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize', onScroll); onScroll();
+  if (vid && !matchMedia('(prefers-reduced-motion: reduce)').matches) new IntersectionObserver(es=>es.forEach(e=>{ if (e.isIntersecting){ vid.preload = 'auto'; vid.play().catch(()=>{}); } else vid.pause(); })).observe(pin);
 })();
 
 /* essence banner: slow crossfade */
