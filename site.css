@@ -354,7 +354,7 @@ button{font:inherit;color:inherit}
 .mf-go{width:56px;background:#5A3626;color:var(--peach)}
 .mf-go svg{width:18px;height:18px}
 @media (hover:hover) and (pointer:fine){.mf-pill:hover{background:#FBE6D6}.mf-go:hover{background:#6B412E}}
-.mf-text{max-width:46ch;margin:clamp(26px,3vw,36px) auto 0;font:400 clamp(1rem,1.3vw,1.15rem)/1.6 var(--f-body);color:rgba(242,212,190,.88);text-wrap:balance}
+.mf-text{max-width:46ch;margin:clamp(32px,4vw,48px) auto 0;font:400 clamp(1rem,1.3vw,1.15rem)/1.6 var(--f-body);color:rgba(242,212,190,.88);text-wrap:balance}
 /* ---------- dynamic menu button and menu ---------- */
 .header,.header .logo,.header .logo small{transition:background-color .35s ease,box-shadow .35s ease,color .35s ease}
 .menu-btn{transition:transform .16s var(--ease-out),background-color .35s ease,border-color .35s ease,color .35s ease}
