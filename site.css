@@ -1530,22 +1530,5 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 .ab ~ * .mfoot,.ab .mfoot{background:var(--esp)}
 .ab-static .ab-fl{opacity:.9}
 
-/* map (11 Dec): user's Johor line-art map, traced to SVG centre-lines (a/map-johor.svg) and drawn stroke by stroke on scroll; section on cream */
 .ab .ab-or{background:var(--cream);color:var(--tea)}
-.ab-map{margin-inline:calc(50% - 50vw);overflow:hidden}
-.ab-map-in{position:relative;aspect-ratio:1344/690}
-.ab-map-svg{position:absolute;inset:0;width:100%;height:100%}
-.ab-map-svg path{fill:none;stroke:var(--tea);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:var(--o,1);vector-effect:non-scaling-stroke}
-.ab-map-svg path.k{stroke-width:2.6}
-.ab-map-svg path.l{stroke:rgba(56,34,25,.45);stroke-width:1.2}
-.ab-pin2{position:absolute;left:var(--px);top:var(--py);z-index:2;display:grid;justify-items:center;width:0;opacity:0;transform:translateY(-14px);transition:opacity .5s ease,transform .7s cubic-bezier(.34,1.56,.64,1)}
-.ab-pin2.on{opacity:1;transform:none}
-.ab-pin2 i{position:relative;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:#D2381F;box-shadow:0 0 0 3px var(--cream)}
-.ab-pin2 i::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid #D2381F;animation:wk-pulse 2s ease-out infinite}
-.ab-pin2 b{position:absolute;bottom:18px;white-space:nowrap;font:600 clamp(.72rem,1.3vw,1rem)/1 "Oswald","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:.35em .6em;background:var(--tea);color:var(--cream);border-radius:3px}
-.ab-pin2 span{position:absolute;bottom:-2px;translate:0 100%;white-space:nowrap;padding:.2em .45em;background:var(--cream);border-radius:3px;font:500 clamp(.6rem,1vw,.78rem)/1 var(--f-body);color:var(--tea-soft)}
-.ab-pin2.r b{left:16px;bottom:-9px}.ab-pin2.r span{left:16px;bottom:-14px;translate:0 100%}
-.ab-pin2.b b{bottom:auto;top:16px}.ab-pin2.b span{bottom:auto;top:calc(16px + 1.9em);translate:0 0}
-.ab-map figcaption{flex-wrap:wrap;gap:.6rem 1.6rem;margin-top:1rem;padding-inline:var(--gutter-l) var(--gutter-r)}
 .ab .ab-or .b2-o{color:var(--tea)}
-@media (max-width:899px){.ab-map-in{width:200%;margin-left:-74%}}

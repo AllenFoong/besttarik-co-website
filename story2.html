@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Oswald:wght@400;600&family=Manrope:wght@400;500;600;700&family=Inter:wght@800&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
-<link rel="stylesheet" href="site.css?v=202612111217">
+<link rel="stylesheet" href="site.css?v=202612111219">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="mark" viewBox="0 0 26 34">
@@ -60,10 +60,9 @@
     <nav class="ab-index" aria-label="On this page">
       <svg class="ab-cup" viewBox="0 0 260 300" aria-hidden="true"><path d="M10 14h240M28 14l24 132M232 14l-24 132M58 176l26 112h92l26-112"/></svg>
       <a href="#intro"><span>I</span>Intro</a>
-      <a href="#around"><span>II</span>Around Johor Bahru</a>
-      <a href="#values"><span>III</span>Values</a>
-      <a href="#cups"><span>IV</span>The cups</a>
-      <a href="#recognition"><span>V</span>Recognition</a>
+      <a href="#values"><span>II</span>Values</a>
+      <a href="#cups"><span>III</span>The cups</a>
+      <a href="#recognition"><span>IV</span>Recognition</a>
     </nav>
     <p class="b2-kick">About Best Tarik</p>
     <h1 class="b2-o" id="ab-t"><span class="b2-ol">Born in Johor</span><span class="b2-ol">pulling <small>the</small> city</span><span class="b2-ol"><small>to</small> a better cup</span></h1>
@@ -71,21 +70,10 @@
   </div>
 </section>
 
-<!-- II. around Johor Bahru (Delta's yellow map section, in our orange) -->
-<section class="ab-or" id="around" aria-labelledby="ab-m">
+<!-- journal -->
+<section class="ab-or" id="journal" aria-labelledby="ab-j">
   <div class="wrap">
-    <h2 class="b2-o ab-left" id="ab-m"><span class="b2-ol">Johor character,</span><span class="b2-ol">local passion</span></h2>
-    <figure class="ab-map" id="abMap">
-      <div class="ab-map-in" id="abMapIn" role="img" aria-label="Line-art map of southern Johor with our three weekly stops in Johor Bahru: Pelangi Avenue, Austin and Johor Jaya">
-        <div class="ab-pin2" style="--px:59.5%;--py:69.8%;--lx:-50%;--ly:-230%"><i></i><b>Austin</b><span>Wed &middot; 6pm</span></div>
-        <div class="ab-pin2 r" style="--px:63.9%;--py:72.7%"><i></i><b>Johor Jaya</b><span>Tue &middot; 5pm</span></div>
-        <div class="ab-pin2 b" style="--px:53.9%;--py:78.6%"><i></i><b>Pelangi Avenue</b><span>Thu&ndash;Sat &middot; 6pm</span></div>
-      </div>
-      <figcaption><span><i class="d"></i>Weekly stops</span><span>Tue Johor Jaya 5pm</span><span>Wed Austin 6pm</span><span>Thu&ndash;Sat Pelangi Avenue 6pm</span></figcaption>
-    </figure>
-    <div class="ab-map-cta"><a class="b2-pp dark" href="index.html#find"><span>See this week&rsquo;s stops</span><i aria-hidden="true"><svg><use href="#arr"/></svg></i></a></div>
-
-    <h2 class="b2-o b2-o2 ab-mt" id="ab-j"><span class="b2-ol"><small>a</small> world <small>of</small></span><span class="b2-ol">Best Tarik flavour</span></h2>
+    <h2 class="b2-o b2-o2" id="ab-j"><span class="b2-ol"><small>a</small> world <small>of</small></span><span class="b2-ol">Best Tarik flavour</span></h2>
     <div class="b2-news ab-news">
       <a class="b2-post reveal" href="index.html#highlights"><div class="ph"><img src="a/photo-award-2.webp?v=2" alt="" width="1280" height="1600" loading="lazy" style="object-position:50% 30%"></div><h3>Award night at the TNCSEA Shining Business Award 2026</h3><p class="b2-tagline"><span class="b2-tag">Award</span> &mdash; <time datetime="2026-09-16">2026-09-16</time></p></a>
       <a class="b2-post big reveal" href="story.html#made-by-hand"><div class="ph"><img src="a/photo-made-by-hand.webp" alt="" width="1280" height="1673" loading="lazy" style="object-position:50% 35%"></div><div class="b2-post-over"><h3>Made by hand: how every cup is built</h3><p class="b2-tagline"><span class="b2-tag">Stories</span> &mdash; At the stall</p></div></a>
@@ -246,7 +234,7 @@
   }
   gsap.utils.toArray('.ab .b2-o').forEach(el=>{ if (el.closest('.ab-hero')) return; gsap.from(el.children, {yPercent:60, opacity:0, duration:1, ease:'expo.out', stagger:.09, scrollTrigger:{trigger:el, start:'top 85%'}}); });
   /* map pins drop in */
-  /* map drawn in by scroll (see the map loader below) */
+  
   gsap.utils.toArray('.reveal').forEach(el=>gsap.fromTo(el, {clipPath:'inset(14% 0 0 0)', y:30}, {clipPath:'inset(0% 0 0 0)', y:0, duration:1.1, ease:'expo.out', scrollTrigger:{trigger:el, start:'top 90%'}}));
   /* bean heart pops in, bean by bean */
   gsap.from('.ab-beans img', {scale:0, opacity:0, rotate:'-=90', duration:.7, ease:'back.out(2.2)', stagger:.035, scrollTrigger:{trigger:'.ab-heart', start:'top 70%'}});
@@ -258,23 +246,6 @@
   addEventListener('load', ()=>ScrollTrigger.refresh());
 })();
 
-/* line-art map: load the traced SVG, then draw it stroke by stroke (left to right) as you scroll */
-(function(){
-  const box = document.getElementById('abMapIn'); if (!box) return;
-  fetch('a/map-johor.svg?v=1').then(r=>r.text()).then(txt=>{
-    box.insertAdjacentHTML('afterbegin', txt);
-    const groups = [...box.querySelectorAll('svg > g')], N = groups.length, pins = [...box.querySelectorAll('.ab-pin2')];
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function draw(p){
-      groups.forEach((g,i)=>{ const t = Math.min(1, Math.max(0, p * (N + 10) - i) / 10); g.style.setProperty('--o', (1 - t).toFixed(3)); });
-      pins.forEach((el,i)=>el.classList.toggle('on', p > .62 + i * .06));
-    }
-    if (reduce) { draw(1); return; }
-    const fig = document.getElementById('abMap');
-    function onScroll(){ const r = fig.getBoundingClientRect(), vh = innerHeight; draw(Math.min(1, Math.max(0, (vh - r.top) / (vh * .55 + r.height * .6)))); }
-    addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize', onScroll); onScroll();
-  });
-})();
 </script>
 <script>
 /* header menu (same behaviour as the home page) */
