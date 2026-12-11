@@ -65,6 +65,7 @@ Last updated: 24 Nov 2026, 21:50. Read this first in any new chat about this pro
 - Optional: captioned 9:16 hero video for IG/TikTok; Cham/Taro/Jasmine cut-out cups for Highlights.
 
 ## Decisions made (don't undo without asking)
+- **Our Story 2 "Varieties" block is approved as-is by the user (11 Dec)**: Cormorant "Varieties" title + pill flavour tabs on the right, five square cards with the cut-out cup on each flavour's soft gradient, Cormorant name + coloured uppercase cream line. Keep this look; reuse it as the pattern for similar product grids.
 - Everything above Our Story is the HeroTea-style film + manifesto band + the 3D drink stage. V2's 3D hero, swipe cards and scroll-scrubbed pour were removed.
 - Hero layout follows deltacafes.com: one 16:9 film on every screen, full viewport height, sides cropped on narrow screens. No separate 9:16 file on the site. No CTA button in the hero.
 - Captions are HTML text over the video, not burned in.
