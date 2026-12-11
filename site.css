@@ -1667,3 +1667,11 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 .header.on-menu.solid .logo small,.header.on-menu.scrolled .logo small{color:rgba(56,34,25,.7)}
 .header.on-menu.solid .menu-btn,.header.on-menu.scrolled .menu-btn{color:var(--tea);border-color:rgba(56,34,25,.3)}
 @media (max-width:899px){#header.on-menu.solid .menu-btn,#header.on-menu.scrolled .menu-btn{background:rgba(56,34,25,.1);color:var(--tea)}}
+/* Our Story hero on phones (11 Dec 18:45): three photos in a zigzag (left / right / left), award photo pushed further right, narrower lede, no empty band at the bottom */
+@media (max-width:899px){
+  .ab-hero{min-height:0;padding-bottom:190px}
+  .ab-lede{max-width:27ch;margin-inline:auto;font-size:.95rem}
+  .ab-fl:nth-child(1){top:96px;width:104px;aspect-ratio:3/4}
+  .ab-fl:nth-child(5){right:-34px;top:300px;width:104px;aspect-ratio:3/4}
+  .ab-fl:nth-child(4){left:0;top:auto;bottom:24px;width:104px;aspect-ratio:3/4}
+}
