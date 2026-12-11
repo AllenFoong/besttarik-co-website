@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Oswald:wght@400;600&family=Manrope:wght@400;500;600;700&family=Inter:wght@800&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
-<link rel="stylesheet" href="site.css?v=202612111428">
+<link rel="stylesheet" href="site.css?v=202612111434">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="mark" viewBox="0 0 26 34">
@@ -57,13 +57,9 @@
     <img class="ab-fl" src="a/top-cham.webp" alt="" loading="eager" style="--x:88%;--y:62%;--w:8vw;--d:0.7;object-position:50% 50%">
   </div>
   <div class="wrap ab-hero-in">
-    <nav class="ab-index" aria-label="On this page">
-      <svg class="ab-cup" viewBox="0 0 260 300" aria-hidden="true"><path d="M10 14h240M28 14l24 132M232 14l-24 132M58 176l26 112h92l26-112"/></svg>
-      <a href="#intro"><span>I</span>Intro</a>
-      <a href="#values"><span>II</span>Values</a>
-      <a href="#cups"><span>III</span>The cups</a>
-      <a href="#recognition"><span>IV</span>Recognition</a>
-    </nav>
+    <div class="ab-mark" aria-hidden="true">
+      <svg viewBox="0 0 26 34"><path class="ab-mark-cup" d="M2 3h22M4 3l2 12M22 3l-2 12M6 19l2 13h10l2-13"/><rect class="ab-mark-f f1" x="8.5" y="6.5" width="9" height="5.5"/><rect class="ab-mark-f f2" x="8.5" y="20.5" width="9" height="5.5"/></svg>
+    </div>
     <p class="b2-kick">About Best Tarik</p>
     <h1 class="b2-o" id="ab-t"><span class="b2-ol">Born in Johor</span><span class="b2-ol">pulling <small>the</small> city</span><span class="b2-ol"><small>to</small> a better cup</span></h1>
     <p class="ab-lede">Best Tarik &amp; Co brings a fresh and creative twist to the traditional Malaysian teh tarik: pulled by hand and poured over silky soy beancurd, one cup at a time.</p>
@@ -215,13 +211,10 @@
     const f = t.dataset.f; grid.classList.toggle('filtered', f !== 'all');
     grid.querySelectorAll('li').forEach(li=>li.classList.toggle('on', li.dataset.f === f));
   }));
-  /* index links scroll smoothly (Lenis when present) */
-  document.querySelectorAll('.ab-index a').forEach(a=>a.addEventListener('click', e=>{ const t = document.querySelector(a.getAttribute('href')); if (!t) return; e.preventDefault(); const y = t.getBoundingClientRect().top + scrollY - 70; window.__lenis ? window.__lenis.scrollTo(y) : scrollTo({top:y, behavior:'smooth'}); }));
   if (reduce || !window.gsap || !window.ScrollTrigger) { document.documentElement.classList.add('ab-static'); return; }
   gsap.registerPlugin(ScrollTrigger);
   /* hero: index + title rise, photos drift apart on scroll and follow the pointer */
-  gsap.from(['.ab-index a', '.ab-hero .b2-kick', '.ab-hero .b2-ol', '.ab-lede'], {y:26, opacity:0, duration:1, ease:'expo.out', stagger:.06, delay:.1});
-  gsap.from('.ab-cup path', {strokeDashoffset:900, strokeDasharray:900, duration:2.2, ease:'power2.inOut', delay:.2});
+  gsap.from(['.ab-hero .b2-kick', '.ab-hero .b2-ol', '.ab-lede'], {y:26, opacity:0, duration:1, ease:'expo.out', stagger:.06, delay:.1});
   const fls = gsap.utils.toArray('.ab-fl');
   fls.forEach((el,i)=>{
     const d = +getComputedStyle(el).getPropertyValue('--d') || .5, left = parseFloat(getComputedStyle(el).getPropertyValue('--x')) < 50;

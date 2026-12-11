@@ -1553,3 +1553,16 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 .ab-card:nth-child(2){background:#EBC9AE;color:var(--tea)}
 .ab-card:nth-child(3){background:var(--brand);color:var(--tea)}
 .ab-card:nth-child(4){background:var(--cream);color:var(--tea)}
+@media (max-width:899px){.ab-index{display:none}.ab-hero{padding-top:calc(130px + env(safe-area-inset-top,0px))}}
+
+/* hero logo mark (replaces the chapter index, 11 Dec): cup outline draws, then the two orange bars fill like tea being poured */
+.ab-mark{margin-bottom:clamp(20px,3vw,32px)}
+.ab-mark svg{display:block;width:clamp(52px,7vw,72px);height:auto;overflow:visible}
+.ab-mark-cup{fill:none;stroke:var(--pch);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:120;stroke-dashoffset:120;animation:ab-draw 1.6s cubic-bezier(.65,0,.35,1) .2s forwards}
+.ab-mark-f{fill:var(--brand);transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);animation:ab-fill .7s cubic-bezier(.22,1,.36,1) forwards}
+.ab-mark-f.f2{animation-delay:1.4s}.ab-mark-f.f1{animation-delay:1.75s}
+.ab-mark svg{animation:ab-bob 4s ease-in-out 2.6s infinite}
+@keyframes ab-draw{to{stroke-dashoffset:0}}
+@keyframes ab-fill{to{transform:scaleY(1)}}
+@keyframes ab-bob{50%{transform:translateY(-5px) rotate(-3deg)}}
+@media (prefers-reduced-motion:reduce){.ab-mark-cup{animation:none;stroke-dashoffset:0}.ab-mark-f{animation:none;transform:none}.ab-mark svg{animation:none}}
