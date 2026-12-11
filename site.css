@@ -1649,3 +1649,7 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
   .evp-meta .evp-x{grid-column:1;grid-row:1 / span 3;margin:0;align-self:center}
   .evp-meta .evp-x img{width:80px;height:80px;border-radius:18px}
 }
+/* events timeline rail brighter (11 Dec) */
+.evp-rail{width:3px;margin-left:-1px;background:rgba(56,34,25,.14);border-radius:3px}
+.evp-rail i{background:linear-gradient(to bottom,#FFB35C,#FC8C27);border-radius:3px;box-shadow:0 0 10px rgba(252,140,39,.55)}
+.evp-item::before{background:#FC8C27;box-shadow:0 0 0 4px var(--cream),0 0 12px 2px rgba(252,140,39,.6)}
