@@ -1642,3 +1642,10 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
   .evp-ph.two .ph.big,.evp-ph.three .ph.big{height:auto;aspect-ratio:5/7}
 }
 @media (min-width:900px){.evp-ph.three.sq .ph.big{aspect-ratio:1280/1233}}
+/* events meta on phones (11 Dec): app-store style — big logo left, pill / date / place stacked on the right, same for every entry */
+@media (max-width:899px){
+  .evp-meta:has(.evp-x){display:grid;grid-template-columns:80px minmax(0,1fr);grid-auto-rows:auto;column-gap:16px;row-gap:5px;align-items:center;align-content:center}
+  .evp-meta:has(.evp-x) > *:not(.evp-x){grid-column:2;justify-self:start}
+  .evp-meta .evp-x{grid-column:1;grid-row:1 / span 3;margin:0;align-self:center}
+  .evp-meta .evp-x img{width:80px;height:80px;border-radius:18px}
+}
