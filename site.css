@@ -1461,8 +1461,8 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 .ab-index a{position:relative;display:flex;flex-direction:column;align-items:center;gap:.1rem;min-height:36px;justify-content:center;font:500 .62rem/1.2 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:rgba(242,212,190,.62);text-decoration:none;transition:color .25s ease}
 .ab-index a span{font:400 .7rem var(--f-display);letter-spacing:.05em}
 @media (hover:hover) and (pointer:fine){.ab-index a:hover{color:var(--brand)}}
-.ab-hero .b2-o{font-size:clamp(2.6rem,9.5vw,7.4rem)}
-.ab-lede{max-width:38ch;margin-top:1.6rem;color:rgba(242,212,190,.72);font-size:1rem;line-height:1.6}
+.ab-hero .b2-o{font-size:clamp(2.6rem,6.6vw,6.4rem)}
+.ab-lede{max-width:44ch;margin-top:1.6rem;color:rgba(242,212,190,.72);font-size:1rem;line-height:1.6}
 .ab-fls{position:absolute;inset:0;z-index:1;pointer-events:none}
 .ab-fl{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:4/3;object-fit:cover;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
 .ab-fl:nth-child(even){aspect-ratio:1}
@@ -1556,7 +1556,7 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 @media (max-width:899px){.ab-index{display:none}.ab-hero{padding-top:calc(130px + env(safe-area-inset-top,0px))}}
 
 /* hero: animated Bestarik & Co logo (user's logo redrawn as SVG, 11 Dec) */
-.ab-logo{width:clamp(220px,40vw,400px);margin-bottom:clamp(16px,3vw,32px)}
+.ab-logo{width:clamp(170px,13.5vw,220px);margin-bottom:clamp(20px,2.6vw,36px)}
 .ab-logo svg{display:block;width:100%;height:auto;overflow:visible}
 .lg-s{fill:none;stroke:var(--pch);stroke-width:9;stroke-linecap:butt;stroke-dasharray:160;stroke-dashoffset:160;animation:lg-draw .9s cubic-bezier(.65,0,.35,1) forwards}
 .lg-s.s1,.lg-s.s2{animation-delay:.15s}.lg-s.s3,.lg-s.s4{animation-delay:.35s}
