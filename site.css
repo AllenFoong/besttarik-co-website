@@ -1624,3 +1624,4 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 .evp-ph.two .ph.big{aspect-ratio:4/5}
 @media (min-width:600px){.evp-ph.three{grid-template-columns:repeat(2,minmax(0,1fr))}.evp-ph.three .ph{aspect-ratio:4/5}}
 @media (min-width:900px){.evp-ph.three{grid-template-columns:1.5fr 1fr 1fr}.evp-ph.three .ph.big{grid-column:auto;aspect-ratio:auto}.evp-ph.three .ph{aspect-ratio:3/4}.evp-ph.two .ph.big{aspect-ratio:auto}.evp-ph.two .ph:not(.big){aspect-ratio:3/4}}
+.evp-year{position:relative;top:auto}
