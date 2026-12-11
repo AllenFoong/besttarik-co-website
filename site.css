@@ -1372,3 +1372,79 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 .b2-essence .pill svg{fill:none}
 .b2-essence + .mfoot{padding-top:clamp(40px,6vw,72px)}
 @media (prefers-reduced-motion:reduce){.b2-ess-bg img{transition:none}}
+
+/* ---------- Our Story 2, Delta look (11 Dec): espresso background, peach type, Oswald poster titles with small connecting words ---------- */
+.b2-delta{--esp:#1A0F0A;--esp-2:#22140D;--pch:#F2D4BE;--pch-2:#EBC9AE;background:var(--esp)}
+.b2-d{background:var(--esp);color:var(--pch)}
+.b2-o{font:600 clamp(3rem,13vw,8.4rem)/.9 "Oswald","Bebas Neue","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:-.005em;color:var(--pch);text-align:center}
+.b2-o2{font-size:clamp(2.1rem,8.8vw,6.4rem)}
+.b2-ol{display:block}
+.b2-o small{display:inline-block;vertical-align:top;margin:.12em .14em 0;font-size:.42em;font-weight:400;line-height:1}
+.b2-kick{text-align:center;font:500 .74rem/1 var(--f-body);letter-spacing:.2em;text-transform:uppercase;color:rgba(242,212,190,.7);margin-bottom:1.4rem}
+.b2-kick em{font-style:normal;color:var(--brand)}
+.b2-kick.dark{color:rgba(56,34,25,.7)}
+/* pill + round icon button (Delta) */
+.b2-pp{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.b2-pp span{display:inline-flex;align-items:center;min-height:48px;padding:0 1.5rem;border-radius:99px;background:var(--pch);color:var(--tea);font:500 .9rem var(--f-body);transition:background-color .25s ease}
+.b2-pp i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#4A2A1C;color:var(--pch);transition:transform .35s var(--ease-out),background-color .25s ease}
+.b2-pp svg{width:18px;height:18px}
+.b2-pp:active span,.b2-pp:active i{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.b2-pp:hover span{background:#fff1e4}.b2-pp:hover i{transform:rotate(-45deg);background:var(--brand);color:var(--tea)}}
+.b2-d .b2-link{color:var(--pch)}
+/* hero */
+.b2-delta .b2-hero{padding:calc(130px + env(safe-area-inset-top,0px)) 0 clamp(72px,10vw,140px)}
+.b2-delta .b2-hero-in{display:flex;flex-direction:column;align-items:center;gap:0}
+.b2-delta .b2-hero h1{max-width:none}
+.b2-delta .b2-talk{margin-top:clamp(36px,5vw,64px);border:0;padding:0;grid-template-columns:88px minmax(0,1fr);max-width:440px;text-align:left}
+.b2-delta .b2-talk img{width:88px;height:88px;border-radius:4px}
+.b2-delta .b2-talk-k{color:var(--brand)}
+.b2-delta .b2-talk-t{color:rgba(242,212,190,.75)}
+.b2-hero-cta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.6rem 1.6rem;margin-top:1.8rem}
+/* value cards on dark */
+.b2-d .b2-cards{margin-top:clamp(44px,6vw,80px)}
+.b2-d .b2-card .ph{background:var(--esp-2)}
+.b2-d .b2-card h3{color:var(--pch)}
+.b2-d .b2-card p{color:rgba(242,212,190,.66)}
+.b2-d .b2-icons{border-top-color:rgba(242,212,190,.14)}
+.b2-d .b2-icons svg{stroke:var(--brand)}
+.b2-d .b2-icons h4{color:var(--pch)}
+.b2-d .b2-icons p{color:rgba(242,212,190,.62)}
+.b2-d .b2-icons a{color:var(--brand)}
+.b2-d .b2-todo{color:rgba(242,212,190,.55);border-color:rgba(232,120,37,.55)}
+/* setups head */
+.b2-delta .b2-setups{background:var(--esp)}
+.b2-delta .b2-s-head{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:1.2rem}
+.b2-delta .b2-s-head p{color:rgba(242,212,190,.66)}
+/* partners */
+.b2-pt{text-align:center}
+.b2-polaroid{width:min(78vw,380px);margin:clamp(36px,5vw,56px) auto 0;padding:10px 10px 10px;background:#fff;rotate:-4deg;box-shadow:0 24px 50px -24px rgba(0,0,0,.7)}
+.b2-polaroid img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;filter:sepia(.25) contrast(1.02)}
+.b2-p-cols{display:grid;gap:1rem;max-width:680px;margin:clamp(36px,5vw,56px) auto 0;text-align:left;color:var(--brand);font-size:.95rem;line-height:1.6}
+@media (min-width:700px){.b2-p-cols{grid-template-columns:1fr 1fr;gap:2rem}}
+.b2-pt .b2-todo{display:inline-block;text-align:left;margin-top:1.6rem}
+.b2-pt .b2-pp{display:flex;justify-content:center;margin-top:2rem}
+/* journal: peach "Learn more" */
+.b2-delta .b2-journal{padding-top:clamp(64px,9vw,128px);background:var(--pch-2);color:var(--tea);text-align:center}
+.b2-journal .b2-o{color:var(--tea)}
+.b2-mini{display:inline-flex;align-items:center;gap:.6rem;margin-top:1rem;min-height:40px;font:500 .82rem var(--f-body);color:var(--tea);text-decoration:none}
+.b2-mini i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid rgba(56,34,25,.4);transition:background-color .25s ease}
+.b2-mini svg{width:14px;height:14px}
+@media (hover:hover) and (pointer:fine){.b2-mini:hover i{background:var(--tea);color:var(--pch-2)}}
+.b2-delta .b2-news{margin-top:clamp(36px,5vw,64px);text-align:left;align-items:start}
+.b2-delta .b2-post h3{font:500 1.05rem/1.35 var(--f-body);color:var(--tea);margin-top:.9rem}
+.b2-delta .b2-post .ph{border-radius:0}
+.b2-tagline{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-top:.6rem;font-size:.8rem;color:rgba(56,34,25,.75)}
+.b2-tag{display:inline-block;padding:.25em .9em;border:1px solid rgba(56,34,25,.45);border-radius:99px}
+.b2-post.big{position:relative}
+.b2-post.big .ph{aspect-ratio:4/5}
+.b2-post-over{position:absolute;left:0;right:0;bottom:0;padding:3rem 1.2rem 1.2rem;background:linear-gradient(to top,rgba(26,15,10,.88),rgba(26,15,10,.5) 60%,transparent)}
+.b2-post-over h3,.b2-post-over .b2-tagline{color:var(--pch)!important}
+.b2-post-over .b2-tag{border-color:rgba(242,212,190,.6)}
+@media (min-width:900px){.b2-delta .b2-news{grid-template-columns:1fr 1.5fr 1fr;gap:1.4rem}.b2-delta .b2-post:not(.big) .ph{aspect-ratio:1}}
+/* essence */
+.b2-delta .b2-essence{align-items:center;min-height:min(90svh,820px)}
+.b2-delta .b2-ess-in{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:0}
+.b2-delta .b2-essence .b2-o{margin-bottom:2rem}
+.b2-delta .b2-ess-bg::after{background:rgba(20,11,7,.62)}
+.b2-delta + .mfoot,.b2-delta .mfoot{background:var(--esp)}
+.b2-delta .b2-var{background:var(--cream);color:var(--tea)}
