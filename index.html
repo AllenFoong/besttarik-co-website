@@ -407,7 +407,7 @@
   DriftWall(wall, w => {
     const phone = w < 700;
     return {
-      items: pics.map(p => ({image:'a/' + p + '.webp'})),
+      items: pics.map(p => ({image:'a/' + p + '.webp' + (p === 'photo-award-2' ? '?v=2' : '')})),
       columns: phone ? 4 : 6, tileWidth: phone ? 132 : 210, tileHeight: phone ? 172 : 270, gap: phone ? 12 : 18, radius: 12,
       tilt: 16, turn: -14, depth: 120, speed: phone ? 26 : 34, variance: .45, parallax: .6, lift: 56,
       fade: .55, dim: .5, overlayColor: '#382219', pointerTarget: document.getElementById('manifesto')
@@ -521,7 +521,7 @@
 /* ---------- Brand Highlights data (real photos and copy) ---------- */
 (function(){
   const items = window.BT_HIGHLIGHTS = [
-    { image: 'a/photo-award-2.webp', alt: 'The founder holding the Shining Business Award', title: 'Award night', subtitle: 'TNCSEA 2026', position: '50% 28%', category: 'Award', date: '16 September 2026', place: 'D Theatre, Hextar World, Petaling Jaya', year: '2026',
+    { image: 'a/photo-award-2.webp?v=2', alt: 'The founder smiling at the Shining Business Award trophy, holding the certificate', title: 'Award night', subtitle: 'TNCSEA 2026', position: '50% 30%', category: 'Award', date: '16 September 2026', place: 'D Theatre, Hextar World, Petaling Jaya', year: '2026',
       desc: 'Best Tarik & Co received the Shining Malaysian Beverage Innovation Excellence Award at the TNCSEA Shining Business Award 2026. The ceremony was held on 16 September 2026 at D Theatre, Hextar World in Petaling Jaya, where more than 100 awards were presented.' },
     { image: 'a/photo-pour-1.webp', alt: 'Teh tarik poured into a Best Tarik cup', title: 'The pour', subtitle: 'Premium Teh Tarik', position: '50% 40%',
       desc: 'Freshly pulled tea is poured over an iced Premium Teh Tarik, building a thick, silky froth on top. It is the last step of every cup, done by hand at the stall.' },
