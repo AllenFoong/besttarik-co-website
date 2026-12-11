@@ -1468,12 +1468,11 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 .ab-fl:nth-child(even){aspect-ratio:1}
 .ab-fl:nth-child(3n){aspect-ratio:3/4}
 @media (max-width:899px){
-  .ab-fl:nth-child(2),.ab-fl:nth-child(3),.ab-fl:nth-child(6),.ab-fl:nth-child(7){display:none}
-  .ab-fl{width:24vw;opacity:.8}
-  .ab-fl:nth-child(1){left:-4vw;top:12%}
-  .ab-fl:nth-child(5){left:auto;right:-4vw;top:9%}
-  .ab-fl:nth-child(4){left:-3vw;top:auto;bottom:3%}
-  .ab-fl:nth-child(8){left:auto;right:-3vw;top:auto;bottom:6%}
+  .ab-fl:nth-child(2),.ab-fl:nth-child(3),.ab-fl:nth-child(6),.ab-fl:nth-child(7),.ab-fl:nth-child(8){display:none}
+  .ab-fl{opacity:.9}
+  .ab-fl:nth-child(1){left:0;right:auto;top:81px;bottom:auto;width:100px;aspect-ratio:100/136}
+  .ab-fl:nth-child(5){left:auto;right:0;top:241px;bottom:auto;width:92px;aspect-ratio:92/142}
+  .ab-fl:nth-child(4){left:0;right:auto;top:530px;bottom:auto;width:97px;aspect-ratio:97/127}
   .ab-index{padding:1.6rem 2.4rem 2.2rem}
   .ab-heart-t{max-width:62vw}
 }
