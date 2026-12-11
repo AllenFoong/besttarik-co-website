@@ -1662,3 +1662,8 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 @media (min-width:900px){.evp-item::after{left:calc(22% - 5px)}}
 @media (prefers-reduced-motion:reduce){.evp-item.wave::after{animation:none}}
 .evp-ig-todo{margin-top:1rem}
+/* menu open on a cream header (scrolled / solid pages): dark CLOSE pill + dark logo so they stay readable (11 Dec) */
+.header.on-menu.solid .logo,.header.on-menu.scrolled .logo{color:var(--tea)}
+.header.on-menu.solid .logo small,.header.on-menu.scrolled .logo small{color:rgba(56,34,25,.7)}
+.header.on-menu.solid .menu-btn,.header.on-menu.scrolled .menu-btn{color:var(--tea);border-color:rgba(56,34,25,.3)}
+@media (max-width:899px){#header.on-menu.solid .menu-btn,#header.on-menu.scrolled .menu-btn{background:rgba(56,34,25,.1);color:var(--tea)}}
