@@ -382,7 +382,7 @@ button{font:inherit;color:inherit}
 .mile-photo figcaption,.team-photo figcaption,.find-photo figcaption{position:absolute;left:10px;bottom:10px;font:600 .58rem/1 var(--f-body);letter-spacing:.2em;text-transform:uppercase;background:rgba(245,235,221,.88);color:var(--tea);padding:6px 8px}
 .find-body{position:relative;display:grid;gap:28px;margin-top:clamp(40px,6vw,72px)}
 .find-body .find-grid{margin-top:0}
-.find-photo{aspect-ratio:1/1;margin-top:0;rotate:-2.5deg;box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}
+.find-photo{aspect-ratio:1/1;margin-top:0}
 @media (min-width:900px){.find-body{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:6vw;align-items:start}.team-photo{aspect-ratio:16/10}}
 
 /* ---------- V1 3D drink stage (scoped) ---------- */
