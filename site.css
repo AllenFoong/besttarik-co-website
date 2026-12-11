@@ -1653,11 +1653,3 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 .evp-rail{width:3px;margin-left:-1px;background:rgba(56,34,25,.14);border-radius:3px}
 .evp-rail i{background:linear-gradient(to bottom,#FFB35C,#FC8C27);border-radius:3px;box-shadow:0 0 10px rgba(252,140,39,.55)}
 .evp-item::before{background:#FC8C27;box-shadow:0 0 0 4px var(--cream),0 0 12px 2px rgba(252,140,39,.6)}
-/* events rail: stronger glow (11 Dec 17:45) */
-.evp-rail{width:4px;margin-left:-1.5px}
-.evp-rail i{background:linear-gradient(to bottom,#FFE0B0,#FFB35C 35%,#FC8C27);box-shadow:0 0 6px 1px rgba(255,179,92,.95),0 0 18px 4px rgba(252,140,39,.7),0 0 40px 10px rgba(252,140,39,.35)}
-.evp-rail i::after{content:"";position:absolute;left:50%;bottom:-6px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#FFF1DE;box-shadow:0 0 8px 3px #FFB35C,0 0 24px 8px rgba(252,140,39,.7);animation:evp-pulse 1.6s ease-in-out infinite}
-@keyframes evp-pulse{50%{transform:scale(1.35);opacity:.8}}
-.evp-item::before{background:#FFA445;box-shadow:0 0 0 4px var(--cream),0 0 14px 4px rgba(252,140,39,.75),0 0 30px 8px rgba(252,140,39,.35)}
-@media (prefers-reduced-motion:reduce){.evp-rail i::after{animation:none}}
-.evp-rail i{bottom:auto;height:0;transform:none}
