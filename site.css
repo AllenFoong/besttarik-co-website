@@ -1615,3 +1615,12 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 .evp-cta p{max-width:46ch;margin:1.2rem auto 2rem}
 .evp-cta .pill.solid{background:var(--tea);color:var(--cream)}
 .evp-cta .pill svg{fill:none;stroke:currentColor}
+/* events: partner logo badge + "big" first photo in a row (11 Dec) */
+.evp-x{display:inline-flex;margin-top:.3rem}
+.evp-x img{width:56px;height:56px;border-radius:12px;object-fit:cover;box-shadow:0 6px 16px -8px rgba(56,34,25,.4)}
+@media (min-width:900px){.evp-x img{width:72px;height:72px}}
+.evp-year span{text-transform:uppercase}
+.evp-ph.three .ph.big{grid-column:1/-1;aspect-ratio:16/10}
+.evp-ph.two .ph.big{aspect-ratio:4/5}
+@media (min-width:600px){.evp-ph.three{grid-template-columns:repeat(2,minmax(0,1fr))}.evp-ph.three .ph{aspect-ratio:4/5}}
+@media (min-width:900px){.evp-ph.three{grid-template-columns:1.5fr 1fr 1fr}.evp-ph.three .ph.big{grid-column:auto;aspect-ratio:auto}.evp-ph.three .ph{aspect-ratio:3/4}.evp-ph.two .ph.big{aspect-ratio:auto}.evp-ph.two .ph:not(.big){aspect-ratio:3/4}}
