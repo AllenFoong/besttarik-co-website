@@ -1625,3 +1625,13 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 @media (min-width:600px){.evp-ph.three{grid-template-columns:repeat(2,minmax(0,1fr))}.evp-ph.three .ph{aspect-ratio:4/5}}
 @media (min-width:900px){.evp-ph.three{grid-template-columns:1.5fr 1fr 1fr}.evp-ph.three .ph.big{grid-column:auto;aspect-ratio:auto}.evp-ph.three .ph{aspect-ratio:3/4}.evp-ph.two .ph.big{aspect-ratio:auto}.evp-ph.two .ph:not(.big){aspect-ratio:3/4}}
 .evp-year{position:relative;top:auto}
+/* events photos: every row the same height and every first ("big") photo the same size (11 Dec) */
+@media (min-width:900px){
+  .evp-ph.two,.evp-ph.three{grid-template-columns:1.5fr 1fr 1fr;grid-auto-rows:clamp(280px,30vw,420px)}
+  .evp-ph.two .ph,.evp-ph.three .ph,.evp-ph.two .ph.big,.evp-ph.three .ph.big{aspect-ratio:auto;height:100%;grid-column:auto}
+}
+@media (max-width:899px){
+  .evp-ph.two,.evp-ph.three{grid-template-columns:1fr 1fr}
+  .evp-ph.two .ph.big,.evp-ph.three .ph.big,.evp-ph.three .ph:first-child{grid-column:1/-1;aspect-ratio:4/3}
+  .evp-ph.two .ph:not(.big),.evp-ph.three .ph:not(:first-child){aspect-ratio:3/4}
+}
