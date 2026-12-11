@@ -1641,3 +1641,4 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
   .evp-ph.two .ph,.evp-ph.three .ph{height:auto;aspect-ratio:3/4}
   .evp-ph.two .ph.big,.evp-ph.three .ph.big{height:auto;aspect-ratio:5/7}
 }
+@media (min-width:900px){.evp-ph.three.sq .ph.big{aspect-ratio:1280/1233}}
